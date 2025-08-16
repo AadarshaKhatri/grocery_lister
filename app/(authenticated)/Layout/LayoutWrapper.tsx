@@ -1,0 +1,23 @@
+import NavigationBar from "./components/NavigationBar"
+
+
+
+const LayoutWrapper = ({children}: {children: React.ReactNode}) => {
+  return (
+    <section className=" w-full h-full">
+      <div className="flex flex-col md:flex-col w-full justify-center items-center ">
+        <div className=" sticky top-0 backdrop-blur-sm z-50 w-full px-10">
+          <NavigationBar/>
+        </div>
+        {/* Navigation Bar */}
+
+        {/* Children Components */}
+        <div className="mt-10 px-10">
+          {children} 
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export default LayoutWrapper
