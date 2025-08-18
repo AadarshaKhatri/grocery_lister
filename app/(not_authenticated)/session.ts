@@ -1,0 +1,113 @@
+
+import 'server-only'
+import { SignJWT, jwtVerify } from 'jose'
+import { SessionPayload_Schema } from '@/lib/definations'
+import z from "zod"
+import { cookies } from 'next/headers'
+import { cache } from 'react'
+import prisma from '@/lib/prisma'
+
+
+const secretKey = process.env.SESSION_SECRET
+const encodedKey = new TextEncoder().encode(secretKey)
+ 
+export async function encrypt(payload: z.infer<typeof SessionPayload_Schema>) {
+  return new SignJWT(payload)
+    .setProtectedHeader({ alg: 'HS256' })
+    .setIssuedAt()
+    .setExpirationTime('7d')
+    .sign(encodedKey)
+}
+ 
+export async function decrypt(session: string | undefined = '') {
+  try {
+    const { payload } = await jwtVerify(session, encodedKey, {
+      algorithms: ['HS256'],
+    })
+    return payload
+  } catch (error) {
+    console.log(error)
+    console.log('Failed to verify session')
+  }
+}
+
+
+export async function createSession(id: number,role:string) {
+  const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000)
+  const session = await encrypt({role, id, expiresAt })
+  const cookieStore = await cookies()
+ 
+  cookieStore.set('session', session, {
+    httpOnly: true,
+    secure: true,
+    expires: expiresAt,
+    sameSite: 'lax',
+    path: '/',
+  })
+}
+
+export const verifySession = cache(async () => {
+  const cookie = (await cookies()).get('session')?.value
+  const session = await decrypt(cookie)
+  return { role:session?.role, id: session?.id }
+})
+
+
+export async function deleteSession() {
+  const cookieStore = await cookies()
+  cookieStore.delete('session')
+}
+
+export const  getUser = cache(async()=>{
+  const session = await verifySession()
+  if (!session) {
+    return {
+      message:"Failed to verify session!"
+    }
+  }
+
+  try{
+    const user = await prisma.user_model.findUnique({
+      where:{
+        id:session?.id,
+      }}
+    )
+  return user
+  }catch(error){
+    return {
+      message:"Failed to get User!",
+      success:true,
+      error:error,
+
+    }
+  }
+})
+
+export const getUserId = cache(async()=>{
+  const session = await verifySession()
+
+  if (!session) {
+    return {
+      message:"Failed to verify session!"
+    }
+  }
+
+  try{
+    const userId  = prisma.user_model.findUnique({
+      select:{
+        id:true,
+      },
+      where:{
+        id:session.id,
+      }
+    })
+    return userId
+  }catch(error){
+    return {
+      message:"Failed to get user id!",
+      success:true,
+      error:error
+    }
+  }
+
+})

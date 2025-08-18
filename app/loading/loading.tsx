@@ -1,7 +1,7 @@
 
 const loading = () => {
   return (
-    <div>Loading</div>
+    <div>loading</div>
   )
 }
 
