@@ -5,8 +5,7 @@ import { SessionPayload_Schema } from '@/lib/definations'
 import z from "zod"
 import { cookies } from 'next/headers'
 import { cache } from 'react'
-import prisma from '@/lib/prisma'
-
+import prisma from '../../lib/prisma'
 
 const secretKey = process.env.SESSION_SECRET
 const encodedKey = new TextEncoder().encode(secretKey)
@@ -32,7 +31,7 @@ export async function decrypt(session: string | undefined = '') {
 }
 
 
-export async function createSession(id: number,role:string) {
+export async function createSession(id: string,role:string) {
   const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000)
   const session = await encrypt({role, id, expiresAt })
   const cookieStore = await cookies()
@@ -69,7 +68,7 @@ export const  getUser = cache(async()=>{
   try{
     const user = await prisma.user_model.findUnique({
       where:{
-        id:session?.id,
+        id:String(session?.id),
       }}
     )
   return user
@@ -98,7 +97,7 @@ export const getUserId = cache(async()=>{
         id:true,
       },
       where:{
-        id:session.id,
+        id:String(session.id),
       }
     })
     return userId

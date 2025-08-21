@@ -1,4 +1,5 @@
-import { PrismaClient } from '@prisma/client';
+import { PrismaClient } from '../app/generated/prisma'; // adjust relative path
+
 
 const globalForPrisma = global as unknown as { prisma: PrismaClient };
 

@@ -15,8 +15,8 @@ export default function Home() {
 
         {/* Authorization Buttons */}
           <div className="flex flex-row gap-4 justify-center items-center">
-            <Button type="submit">Login</Button>
-            <Button>Sign Up</Button>
+            <a href="/login"><Button type="submit">Login</Button></a>
+            <a href="/register"><Button>Sign Up</Button></a>
           </div>
       </div>
 </div>
