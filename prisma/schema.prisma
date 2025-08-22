@@ -17,7 +17,7 @@ datasource db {
 
 model user_model {
   id            String          @id @default(uuid())
-  name          String
+  name          String          @unique
   email         String          @unique
   role          UserRoles       @default(USER)
   password      String?

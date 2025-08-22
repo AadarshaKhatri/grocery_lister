@@ -9,6 +9,7 @@ import { useActionState, useEffect } from "react"
 import { RegisterUser } from "@/app/(not_authenticated)/action/action"
 import {  InitalActionState } from "@/lib/types"
 import { toast } from "sonner"
+import { redirect } from "next/navigation"
 
 
 export function RegisterForm({
@@ -22,6 +23,9 @@ export function RegisterForm({
     if(state){
       if (state?.error) toast.error(state?.error)
       if(!state?.error && state.success) toast.success(state?.message)
+    }
+    if(state.success == true){
+        redirect("/dashboard")
     }
   }, [state])
   return (

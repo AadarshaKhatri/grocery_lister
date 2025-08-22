@@ -1,4 +1,4 @@
-
+"use server"
 import 'server-only'
 import { SignJWT, jwtVerify } from 'jose'
 import { SessionPayload_Schema } from '@/lib/definations'
@@ -20,10 +20,15 @@ export async function encrypt(payload: z.infer<typeof SessionPayload_Schema>) {
  
 export async function decrypt(session: string | undefined = '') {
   try {
-    const { payload } = await jwtVerify(session, encodedKey, {
-      algorithms: ['HS256'],
-    })
+    if(session){
+      const { payload } = await jwtVerify(session, encodedKey, {
+        algorithms: ['HS256'],
+      })
     return payload
+    }
+    else{
+      return null
+    }
   } catch (error) {
     console.log(error)
     console.log('Failed to verify session')
@@ -33,12 +38,12 @@ export async function decrypt(session: string | undefined = '') {
 
 export async function createSession(id: string,role:string) {
   const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000)
-  const session = await encrypt({role, id, expiresAt })
+  const session = await encrypt({ id,role, expiresAt })
   const cookieStore = await cookies()
  
   cookieStore.set('session', session, {
     httpOnly: true,
-    secure: true,
+    secure: process.env.NODE_ENV === 'production',
     expires: expiresAt,
     sameSite: 'lax',
     path: '/',

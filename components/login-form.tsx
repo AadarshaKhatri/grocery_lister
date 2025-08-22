@@ -1,18 +1,37 @@
+"use client"
+
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { useActionState, useEffect } from "react"
+import { LoginUser } from "@/app/(not_authenticated)/action/action"
+import { InitalActionState } from "@/lib/types"
+import { toast } from "sonner"
+import { redirect } from "next/navigation"
 
 export function LoginForm({
   className,
   ...props
 }: React.ComponentProps<"div">) {
+
+  const [state,login_action] = useActionState(LoginUser,InitalActionState)
+
+  useEffect(()=>{
+    if(state){
+      if(state?.error) toast.error(state?.error)
+      if(!state?.error && state.message) toast.success(state.success)
+    }
+     if(state.success == true){
+          redirect("/dashboard")
+      }
+  })
   return (
     <div className={cn("w-full flex flex-col gap-6", className)} {...props}>
       <Card className="border-primary/10 border-2 overflow-hidden p-0 ">
         <CardContent className="grid p-0 md:grid-cols-2">
-          <form className="p-6 md:p-8">
+          <form action={login_action} className="p-6 md:p-8">
             <div className="flex flex-col gap-10">
               <div className="flex flex-col items-center text-center">
                 <h1 className="text-2xl font-bold">Welcome back</h1>
@@ -23,6 +42,7 @@ export function LoginForm({
               <div className="grid gap-3">
                 <Label htmlFor="username">Username</Label>
                 <Input
+                  name="username"
                   id="username"
                   type="username"
                   placeholder="your username"
@@ -39,7 +59,7 @@ export function LoginForm({
                     Forgot your password?
                   </a> */}
                 </div>
-                <Input id="password" type="password" placeholder="********" required />
+                <Input name="password" id="password" type="password" placeholder="********" required />
               </div>
               <Button type="submit" className="w-full cursor-pointer">
                 Login

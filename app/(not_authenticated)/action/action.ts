@@ -1,7 +1,7 @@
 "use server"
 
 import { hash_password, verify_password } from "@/lib/hasher"
-import { ActionState, ErrorType } from "@/lib/types"
+import { ActionState } from "@/lib/types"
 import { LogInSchema, SignUpSchema } from "@/lib/zod-schemas/auth"
 
 import { redirect } from "next/navigation"
@@ -13,15 +13,25 @@ import prisma from "@/lib/prisma"
 
 
 
-export const  LoginUser = async (prevstate:ActionState,formdata:FormData)=>{
+export const  LoginUser = async (prevstate:ActionState,formdata:FormData) : Promise<ActionState>=>{
   // Printing the Form Data
   console.log("Form Data:",formdata) 
- 
+  
   try{
+    const username = formdata.get("username") as string
+    const password = formdata.get("password") as string
 
+    if(!username || !password){
+      return {
+        success:false,
+        error:"All Fields are required!",
+        message:null
+        
+      }
+    }
     //Validating the Inputs
     const login_form = LogInSchema.safeParse({
-      email:email,
+      username:username,
       password:password,
     })
 
@@ -29,7 +39,7 @@ export const  LoginUser = async (prevstate:ActionState,formdata:FormData)=>{
     if (!login_form.success){
       return{
         success:false,
-        messsage:null,
+        message:null,
         error:login_form.error.issues.map(e=>e.message)
       }
     }
@@ -37,8 +47,8 @@ export const  LoginUser = async (prevstate:ActionState,formdata:FormData)=>{
     //Check for user if it exists in the database
     const FoundUser = await prisma.user_model.findUnique({
       where:{
-        email:formdata.get("email") as string,
-      }
+        name:username,
+      },
     })
 
     //When there is no user in the database
@@ -66,8 +76,9 @@ export const  LoginUser = async (prevstate:ActionState,formdata:FormData)=>{
 
 
     //If the condition is true then we create the session so that the user can log in
+    console.log(FoundUser)
     if(isPasswordMatch){
-      await createSession(FoundUser.id,String(FoundUser.role))
+      await createSession(FoundUser.id,FoundUser.role)
     }else{
       return {
         success:false,
@@ -76,9 +87,10 @@ export const  LoginUser = async (prevstate:ActionState,formdata:FormData)=>{
       }
     }
   }catch(error){
+    console.log(error)
     return { 
-      message : "Failed to Log In!",
-      error:error,
+      message : null,
+      error:"Failed to Log In",
       success:false,
     
     }
@@ -109,7 +121,7 @@ export const LogoutUser = async()=>{
 export const RegisterUser = async(prevstate:ActionState,formdata:FormData)  : Promise<ActionState>=>{
   console.log("Form Data:",formdata) 
   try{
-      const email = formdata.get("email") as string
+    const email = formdata.get("email") as string
     const password = formdata.get("password") as string
     const username = formdata.get("username") as string
 
@@ -158,7 +170,7 @@ export const RegisterUser = async(prevstate:ActionState,formdata:FormData)  : Pr
           name:username,
         }
       })
-
+    
     if(!newUser){
       return { 
         success:false,

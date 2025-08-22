@@ -3,8 +3,8 @@ import { cookies } from 'next/headers'
 import { decrypt } from './app/(not_authenticated)/session'
  
 // 1. Specify protected and public routes
-const protectedRoutes = ['/dashboard',"/*"]
-const publicRoutes = ['/login', '/signup', '/history']
+const protectedRoutes = ['/dashboard']
+const publicRoutes = ['/login', '/register',]
  
 export default async function middleware(req: NextRequest) {
   // 2. Check if the current route is protected or public
@@ -17,14 +17,14 @@ export default async function middleware(req: NextRequest) {
   const session = await decrypt(cookie)
  
   // 4. Redirect to /login if the user is not authenticated
-  if (isProtectedRoute && !session?.userId) {
+  if (isProtectedRoute && !session?.id) {
     return NextResponse.redirect(new URL('/login', req.nextUrl))
   }
  
   // 5. Redirect to /dashboard if the user is authenticated
   if (
     isPublicRoute &&
-    session?.userId &&
+    session?.id &&
     !req.nextUrl.pathname.startsWith('/dashboard')
   ) {
     return NextResponse.redirect(new URL('/dashboard', req.nextUrl))
