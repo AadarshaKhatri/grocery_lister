@@ -10,6 +10,7 @@ import { RegisterUser } from "@/app/(not_authenticated)/action/action"
 import {  InitalActionState } from "@/lib/types"
 import { toast } from "sonner"
 import { redirect } from "next/navigation"
+import { Checkbox } from "@/components/ui/checkbox"
 
 
 export function RegisterForm({
@@ -75,7 +76,11 @@ export function RegisterForm({
                 <Input name="username" id="username" type="text" placeholder="your name" required />
               </div>
               
-              
+              {/* CheckBox */}
+                   <div className="flex items-center gap-3">
+                    <Checkbox name="admin" id="admin"/>
+                    <Label htmlFor="admin">Register as Admin</Label>
+                  </div>
               <Button type="submit" className="w-full cursor-pointer">
                 Login
               </Button>

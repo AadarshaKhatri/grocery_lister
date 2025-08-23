@@ -16,17 +16,70 @@ datasource db {
 
 
 model user_model {
-  id            String          @id @default(uuid())
+  id            String          @id @unique @default(uuid())
   name          String          @unique
   email         String          @unique
-  role          UserRoles       @default(USER)
-  password      String?
+  role          UserRoles       @default(NONMEMBER)
+  password      String
   pfp           String?
+  Home home[]
+  member home_Member[]
+  buyer groceries[]
+  splits splits[]
   createdAt     DateTime        @default(now())
   updatedAt     DateTime        @updatedAt
 }
 
-enum UserRoles{
-  USER
+model home{
+  id  String @id @unique @default(uuid())
+  name String
+  admin user_model @relation(fields: [admin_id],references: [id])
+  admin_id String
+  members home_Member[]
+  created DateTime @default(now())
+}
+
+model home_Member{
+  id String @id @unique @default(uuid())
+  house home @relation(fields: [house_id],references: [id])
+  house_id String
+  member user_model @relation(fields: [member_id],references: [id])
+  member_id String
+  joined_at DateTime @default(now())
+}
+
+model groceries{
+  id String @id @unique @default(uuid())
+  shop_name String 
+  month String?
+  price Int
+  bought_by user_model @relation(fields: [buyer_id],references: [id])
+  buyer_id String
+  status Split_Status @default(NOT_COMPLETED)
+  splits splits[]
+  created_At DateTime @default(now())
+}
+
+
+model splits{
+  id String @id @unique @default(uuid())
+  user user_model @relation(fields: [user_id],references: [id])
+  user_id String
+  groc groceries @relation(fields: [groc_id],references: [id])
+  groc_id String
+  share_amount Int
+  paid_amount Int
+  created_at DateTime @default(now())
+
+}
+
+enum UserRoles {
+  MEMBER
+  NONMEMBER
   ADMIN
+}
+
+enum Split_Status {
+  NOT_COMPLETED
+  COMPLETED
 }

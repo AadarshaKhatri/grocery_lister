@@ -102,25 +102,17 @@ export const  LoginUser = async (prevstate:ActionState,formdata:FormData) : Prom
 
 }
 
-export const LogoutUser = async()=>{
-  console.log("Log Out Form Hit!")
-  try{
-    await deleteSession()
-  }catch(error){
-    return { 
-      success:false,
-      error:error,
-      message:"Failed to Log Out!"
-
-    }
-  }
-  revalidatePath("/","layout")
-  redirect("/login")
+export async function LogoutUser(){
+  await deleteSession();
+  revalidatePath("/","layout");
+  redirect("/login");
 }
 
 export const RegisterUser = async(prevstate:ActionState,formdata:FormData)  : Promise<ActionState>=>{
   console.log("Form Data:",formdata) 
   try{
+    let newUser;
+    const admin = formdata.get("admin") as string
     const email = formdata.get("email") as string
     const password = formdata.get("password") as string
     const username = formdata.get("username") as string
@@ -163,14 +155,25 @@ export const RegisterUser = async(prevstate:ActionState,formdata:FormData)  : Pr
     
     const hashed_password = await hash_password(formdata.get("password") as string)
     console.log(hashed_password)
-    const newUser = await prisma.user_model.create({
-        data:{
-          email:email,
-          password:hashed_password,
-          name:username,
-        }
-      })
-    
+    if(admin === null){
+       newUser = await prisma.user_model.create({
+          data:{
+            email:email,
+            password:hashed_password,
+            name:username,
+          }
+        })
+    }else{
+       newUser = await prisma.user_model.create({
+          data:{
+            role:"ADMIN",
+            email:email,
+            password:hashed_password,
+            name:username,
+          }
+        })
+
+    }
     if(!newUser){
       return { 
         success:false,
@@ -191,3 +194,4 @@ export const RegisterUser = async(prevstate:ActionState,formdata:FormData)  : Pr
   revalidatePath("/","layout")
   redirect("/dashboard")
 }
+

@@ -6,7 +6,7 @@ const LayoutWrapper = ({children}: {children: React.ReactNode}) => {
   return (
     <section className=" w-full h-full">
       <div className="flex flex-col md:flex-col w-full justify-center items-center ">
-        <div className=" sticky top-0 backdrop-blur-sm z-50 w-full px-10">
+        <div className=" fixed md:sticky bottom-0 md:top-0 backdrop-blur-sm z-50 w-full px-10">
           <NavigationBar/>
         </div>
         {/* Navigation Bar */}

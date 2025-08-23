@@ -1,7 +1,12 @@
+import LayoutWrapper from "../Layout/LayoutWrapper"
 
 const History = () => {
   return (
-    <div>History</div>
+    <LayoutWrapper>
+      <div>
+        <h2>Hisotry Tracker</h2>
+      </div>
+    </LayoutWrapper>
   )
 }
 
