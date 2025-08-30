@@ -5,17 +5,10 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@radix-ui/react-tooltip
 import { BookDashed, History, User } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useEffect } from "react"
 import LogOutButton from "./LogOutButton"
 
 const NavSlides = () => {
   const path = usePathname()
-  // useEffect(()=>{
-  //   const user = getUser()
-  // },[])
-  // console.log(user)
-  console.log(path)
-
   const NAVLINKS = [
 
     {icon:BookDashed,label:"DashBoard",link:"/dashboard"},
@@ -27,7 +20,7 @@ const NavSlides = () => {
     <section className="w-full">
       <div className="w-full flex flex-row justify-evenly">
 
-        <div className="w-3/4 flex flex-row justify-evenly md:gap-x-10">
+        <div className="w-3/4 flex flex-row justify-evenly md:justify-center md:gap-x-32">
           {
             NAVLINKS.map(({icon:Icon,label,link},index) => {
               return(

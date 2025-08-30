@@ -1,3 +1,4 @@
+import { ShoppingBasket } from "lucide-react"
 import LogOutButton from "./LogOutButton"
 import NavSlides from "./NavSlides"
 
@@ -7,7 +8,7 @@ const NavigationBar = () => {
 
           <div className="hidden md:flex">
             {/* Empty div for Alignment */}
-            <h2>Symnbol over here </h2>
+            <ShoppingBasket className="w-7 h-7 text-blue-600"/>
           </div>
 
             {/* Links */}
