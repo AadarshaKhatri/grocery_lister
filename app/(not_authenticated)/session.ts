@@ -62,7 +62,7 @@ export async function deleteSession() {
   cookieStore.delete('session')
 }
 
-export const  getUser = cache(async()=>{
+export const  getUser = cache(async() =>{
   const session = await verifySession()
   if (!session) {
     return {
@@ -92,12 +92,12 @@ export const getUserId = cache(async()=>{
 
   if (!session) {
     return {
-      message:"Failed to verify session!"
+      error:"Failed to verify session!",
+ 
     }
   }
-
   try{
-    const userId  = prisma.user_model.findUnique({
+    const userId  = await prisma.user_model.findUnique({
       select:{
         id:true,
       },
@@ -105,13 +105,36 @@ export const getUserId = cache(async()=>{
         id:String(session.id),
       }
     })
-    return userId
+    return userId?.id
   }catch(error){
     return {
-      message:"Failed to get user id!",
-      success:true,
       error:error
     }
   }
 
+})
+
+
+export const getUserRole = cache(async()=>{
+  const session = await verifySession()
+
+  if (!session) {
+    return null
+  }
+
+  try{
+    const user  = await prisma.user_model.findUnique({
+      select:{
+        role:true,
+      },
+      where:{
+        id:String(session.id),
+      }
+    })
+    return user?.role 
+  }
+  catch(error){
+    console.log(error)
+    return null
+  }
 })

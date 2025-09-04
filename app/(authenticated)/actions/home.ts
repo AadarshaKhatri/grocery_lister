@@ -1,16 +1,20 @@
 "use server"
 
-import { getUser } from "@/app/(not_authenticated)/session"
+import {  getUserId, getUserRole } from "@/app/(not_authenticated)/session"
+import prisma from "@/lib/prisma"
 import { ActionState } from "@/lib/types"
 import { HomeSchema } from "@/lib/zod-schemas/home"
+import { revalidatePath } from "next/cache"
+import { redirect } from "next/navigation"
 
 export async function createHome(prevState:ActionState,formdata:FormData):Promise<ActionState>{
   console.log("Create Home Hit Sucessfully!")
   try{
     const house_name = formdata.get("name") as string
-    const user = await getUser()
+    const userRole = await getUserRole()
+    const userID = await getUserId()
 
-    if(!house_name || !user){
+    if(!house_name || !userRole || !userID){
       return{
         success:false,
         error:"Failed to get data!",
@@ -28,12 +32,26 @@ export async function createHome(prevState:ActionState,formdata:FormData):Promis
 
       }
     }
+    if(userRole==="ADMIN"){
+       await prisma.home.create({
+        data:{
+          name:String(house_name),
+          admin:{
+            connect:{
+              id:String(userID),
+            }
 
-    //Create home query left!
-    return{
-      success:true,
-      error:null,
-      message:"Home Create Successfully"
+          }
+        }
+      })
+      revalidatePath("/dashboard","page")
+      redirect("/dashboard")
+    }else{
+      return{
+        success:false,
+        error:"Only Admins can create!",
+        message:null
+      }
     }
   }catch(error){
     console.log(error)
@@ -43,5 +61,30 @@ export async function createHome(prevState:ActionState,formdata:FormData):Promis
       message:null
 
     }
+  }
+  
+}
+
+export async function deleteHome(prevState:ActionState,formdata:FormData){
+  console.log("Delete Home Hit Sucessfully!")
+  const homeID = formdata.get("home_id") as string
+  console.log(homeID)
+  try{
+    //Logic For Home Deletion 
+  }
+  catch(error){
+    console.log(error)
+  }
+}
+
+export async function updateHome(prevState:ActionState,formdata:FormData){
+  console.log("Update Home Hit Sucessfully!")
+  const homeID = formdata.get("home_id") as string
+  console.log(homeID)
+  try{
+    //Logic For Home Update 
+  }
+  catch(error){
+    console.log(error)
   }
 }

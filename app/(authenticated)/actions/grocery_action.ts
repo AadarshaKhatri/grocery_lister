@@ -8,7 +8,7 @@ import { GroceriesSchema } from "@/lib/zod-schemas/groceries"
 import { revalidatePath } from "next/cache"
 
 
-export async function create_grocery(prevStaet:ActionState,formdata:FormData): Promise<ActionState>{
+export async function creatGrocert(prevStaet:ActionState,formdata:FormData): Promise<ActionState>{
   console.log("Create Grocery Hit!")
     try{
     const shop = formdata.get("shop") as string
@@ -67,4 +67,10 @@ export async function create_grocery(prevStaet:ActionState,formdata:FormData): P
       success:false
     }
   }
+}
+
+
+export async function updateGrocery() {
+  //Logic for UpdateGrocery but only can be done by admins
+  
 }
