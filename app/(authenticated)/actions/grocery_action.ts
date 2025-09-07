@@ -1,14 +1,14 @@
 "use server"
 
 
-import { getUserId } from "@/app/(not_authenticated)/session"
+import { getUserId, getUserRole } from "@/app/(not_authenticated)/session"
 import prisma from "@/lib/prisma"
 import { ActionState } from "@/lib/types"
 import { GroceriesSchema } from "@/lib/zod-schemas/groceries"
 import { revalidatePath } from "next/cache"
 
 
-export async function creatGrocert(prevStaet:ActionState,formdata:FormData): Promise<ActionState>{
+export async function createGrocery(prevStaet:ActionState,formdata:FormData): Promise<ActionState>{
   console.log("Create Grocery Hit!")
     try{
     const shop = formdata.get("shop") as string
@@ -70,7 +70,62 @@ export async function creatGrocert(prevStaet:ActionState,formdata:FormData): Pro
 }
 
 
-export async function updateGrocery() {
-  //Logic for UpdateGrocery but only can be done by admins
+export async function updateGrocery(prevState:ActionState,formdata:FormData):Promise<ActionState>{
+
+  try{
+    const name = formdata.get("name") as string
+    const month = formdata.get("month") as string
+    const price = formdata.get("price") as string
+    const groceries_id = formdata.get("id") as string
+    const user = await getUserRole()
+
+    if(!name|| !month || !user || !price || !groceries_id ){
+      return {
+        success:false,
+        error:"No data Found!",
+        message:null
+      }
+    }
+
+    if(user === "ADMIN"){
+      const found_groc = await prisma.groceries.findUnique({
+        where:{
+          id:groceries_id,
+        }
+      })
+      await prisma.groceries.update({
+        where:{
+          id:found_groc?.id,
+        },
+        data:{
+          shop_name:name,
+          month:month,
+          price:Number(price),
+
+
+        }
+      })
+    }else{
+      return{
+        message:null,
+        error:"Only Admins can update the groceries!",
+        success:false,
+      }
+    }
+
+    //Finally after check
+    return{
+      success:true,
+      error:"Failed to get an error",
+      message:null,
+    }
+  }catch(error){
+    console.log(error)
+    return{
+      message:null,
+      success:false,
+      error:"Failed to Update the Grocery"
+    }
+  }
   
-}
+} 
