@@ -12,7 +12,7 @@ const LayoutWrapper = ({children}: {children: React.ReactNode}) => {
         {/* Navigation Bar */}
 
         {/* Children Components */}
-        <div className="mt-10 px-10">
+        <div className="w-full mt-10 px-10">
           {children} 
         </div>
       </div>

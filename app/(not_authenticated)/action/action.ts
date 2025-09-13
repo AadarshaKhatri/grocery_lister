@@ -182,6 +182,11 @@ export const RegisterUser = async(prevstate:ActionState,formdata:FormData)  : Pr
       }
     }else{
       await createSession(newUser.id,newUser.role)
+      return{
+        success:true,
+        message:"Logging In... Please Wait!",
+        error:null,
+      }
     }
     }catch(error: unknown) {
     console.error("RegisterUser error:", error);
@@ -191,7 +196,6 @@ export const RegisterUser = async(prevstate:ActionState,formdata:FormData)  : Pr
       message: null
     };
   }
-  revalidatePath("/","layout")
-  redirect("/dashboard")
+  
 }
 

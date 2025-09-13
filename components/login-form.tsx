@@ -20,13 +20,16 @@ export function LoginForm({
 
   useEffect(()=>{
     if(state){
-      if(state?.error) toast.error(state?.error)
-      if(!state?.error && state.message) toast.success(state.success)
-    }
-     if(state.success == true){
+      if(state.success== false){
+        toast.error(state?.error)
+      } else {
+        toast.success(state.success)
+        if(state.success == true){
           redirect("/dashboard")
       }
-  })
+      }
+    }
+  },[state])
   return (
     <div className={cn("w-full flex flex-col gap-6", className)} {...props}>
       <Card className="border-primary/10 border-2 overflow-hidden p-0 ">
