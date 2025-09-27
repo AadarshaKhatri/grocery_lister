@@ -13,94 +13,58 @@ import prisma from "@/lib/prisma"
 
 
 
-export const  LoginUser = async (prevstate:ActionState,formdata:FormData) : Promise<ActionState>=>{
-  // Printing the Form Data
-  console.log("Form Data:",formdata) 
-  
-  try{
+export const LoginUser = async (
+  prevstate: ActionState,
+  formdata: FormData
+): Promise<ActionState> => {
+  try {
     const username = formdata.get("username") as string
     const password = formdata.get("password") as string
 
-    if(!username || !password){
-      return {
-        success:false,
-        error:"All Fields are required!",
-        message:null
-        
-      }
+    if (!username || !password) {
+      return { success: false, message: null, error: "All fields are required!" }
     }
-    //Validating the Inputs
-    const login_form = LogInSchema.safeParse({
-      username:username,
-      password:password,
-    })
 
-    //Checking the Validation
-    if (!login_form.success){
-      return{
-        success:false,
-        message:null,
-        error:login_form.error.issues.map(e=>e.message)
-      }
-    }
-     
-    //Check for user if it exists in the database
-    const FoundUser = await prisma.user_model.findUnique({
-      where:{
-        name:username,
-      },
-    })
-
-    //When there is no user in the database
-    if(!FoundUser){
-      return {
-        success:false,
-        message:"User not Found!",
-        error:null
-      }
-    }
-    
-    //Changing the type of formdata.get("password") into string only
-    const rawPassword = formdata.get("password");
-
-    if (typeof rawPassword !== "string") {
+    const login_form = LogInSchema.safeParse({ username, password })
+    if (!login_form.success) {
       return {
         success: false,
-        error: null,
-        message: "Invalid password type!",
-      };
-    }
-
-    //Comparing the input password and the hashed password
-    const isPasswordMatch =await  verify_password(rawPassword,String(FoundUser.password))
-
-
-    //If the condition is true then we create the session so that the user can log in
-    console.log(FoundUser)
-    if(isPasswordMatch){
-      await createSession(FoundUser.id,FoundUser.role)
-    }else{
-      return {
-        success:false,
-        error:null,
-        message:"Incorrect Username or Password!"
+        message: null,
+        error: login_form.error.issues.map(e => e.message).join(", "), // flatten
       }
     }
-  }catch(error){
-    console.log(error)
-    return { 
-      message : null,
-      error:"Failed to Log In",
-      success:false,
-    
+
+    const FoundUser = await prisma.user_model.findUnique({
+      where: { name: username },
+    })
+
+    if (!FoundUser) {
+      return { success: false, message: null, error: "User not found!" }
     }
+
+    if (typeof password !== "string") {
+      return { success: false, message: null, error: "Invalid password type!" }
+    }
+
+    const isPasswordMatch = await verify_password(
+      password,
+      String(FoundUser.password)
+    )
+
+    if (!isPasswordMatch) {
+      return { success: false, message: null, error: "Incorrect username or password!" }
+    }
+
+    await createSession(FoundUser.id, FoundUser.role)
+
+    revalidatePath("/", "layout")
+    redirect("/dashboard")
+  } catch (err) {
+    console.error(err)
+    return { success: false, message: null, error: "Failed to log in" }
   }
-  revalidatePath("/","layout") // Re-Caches the whole appllicatiion and updates if any data added
-  redirect("/dashboard") //redirectes us to dashboard page
-  
-
-
 }
+
 
 export async function LogoutUser(){
   await deleteSession();

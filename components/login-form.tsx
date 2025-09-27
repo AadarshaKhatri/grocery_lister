@@ -9,7 +9,6 @@ import { useActionState, useEffect } from "react"
 import { LoginUser } from "@/app/(not_authenticated)/action/action"
 import { InitalActionState } from "@/lib/types"
 import { toast } from "sonner"
-import { redirect } from "next/navigation"
 
 export function LoginForm({
   className,
@@ -19,16 +18,13 @@ export function LoginForm({
   const [state,login_action] = useActionState(LoginUser,InitalActionState)
 
   useEffect(()=>{
-    if(state){
-      if(state.success== false){
-        toast.error(state?.error)
-      } else {
-        toast.success(state.success)
-        if(state.success == true){
-          redirect("/dashboard")
+    
+      if(state?.success == false){
+        toast.error(state?.error) 
+      } 
+      if (state?.success == true) {
+        toast.success("Logging you in....")
       }
-      }
-    }
   },[state])
   return (
     <div className={cn("w-full flex flex-col gap-6", className)} {...props}>
