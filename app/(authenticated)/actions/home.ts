@@ -9,12 +9,13 @@ import { redirect } from "next/navigation"
 
 export async function createHome(prevState:ActionState,formdata:FormData):Promise<ActionState>{
   console.log("Create Home Hit Sucessfully!")
+  console.log("Form Data",formdata)
   try{
     const house_name = formdata.get("name") as string
-    const userRole = await getUserRole()
     const userID = await getUserId()
-
-    if(!house_name || !userRole || !userID){
+    const memebers_id = formdata.getAll("members")
+    const userRole = await getUserRole()
+    if(!house_name || !userRole?.role || !memebers_id || !userID){
       return{
         success:false,
         error:"Failed to get data!",
@@ -32,17 +33,31 @@ export async function createHome(prevState:ActionState,formdata:FormData):Promis
 
       }
     }
-    if(userRole==="ADMIN"){
-       await prisma.home.create({
-        data:{
-          name:String(house_name),
-          admin:{
-            connect:{
-              id:String(userID),
-            }
-
-          }
-        }
+    const existingUsers = await prisma.user_model.findMany({
+          where: { id: { in: memebers_id.map(id => String(id)) } }
+        });
+    
+    if(!existingUsers){
+      return{
+        success:false,
+        error:"Users not in the database",
+        message:null,
+      }
+    }
+    if(userRole.role==="ADMIN"){
+      
+     
+      const home = await prisma.home.create({
+      data: {
+        name: String(house_name),
+        admin: { connect: { id: String(userID) } }
+      }
+    })
+      await prisma.home_Member.createMany({
+        data: memebers_id.map((id) => ({
+          house_id: home.id,
+          member_id: String(id),
+        })),
       })
       revalidatePath("/dashboard","page")
       redirect("/dashboard")

@@ -126,12 +126,13 @@ export const getUserRole = cache(async()=>{
     const user  = await prisma.user_model.findUnique({
       select:{
         role:true,
+        in_house:true
       },
       where:{
         id:String(session.id),
       }
     })
-    return user?.role 
+    return user 
   }
   catch(error){
     console.log(error)

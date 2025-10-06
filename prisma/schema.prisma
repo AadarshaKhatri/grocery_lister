@@ -20,6 +20,7 @@ model user_model {
   name          String          @unique
   email         String          @unique
   role          UserRoles       @default(NONMEMBER)
+  in_house      Boolean         @default(false)
   password      String
   pfp           String?
   Home home[]

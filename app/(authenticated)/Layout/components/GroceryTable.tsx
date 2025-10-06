@@ -39,7 +39,7 @@ const GroceryTable = () => {
     async function fetchRole() {
       const userRole = await getUserRole()
       if(userRole){
-        setRole(userRole)
+        setRole(userRole.role)
         
       }else{
         setRole(null)
