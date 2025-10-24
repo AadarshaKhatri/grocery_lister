@@ -27,6 +27,8 @@ model user_model {
   member home_Member[]
   buyer groceries[]
   splits splits[]
+  InvitationSent invitation[] @relation("Admin")
+  InvitationReceived invitation[] @relation("Members")
   createdAt     DateTime        @default(now())
   updatedAt     DateTime        @updatedAt
 }
@@ -37,7 +39,18 @@ model home{
   admin user_model @relation(fields: [admin_id],references: [id])
   admin_id String
   members home_Member[]
+  Invitation invitation[]
   created DateTime @default(now())
+}
+
+model invitation{
+  id String @id @unique @default(uuid())
+  house home @relation(fields: [house_id],references: [id])
+  house_id String
+  sender user_model @relation(name: "Admin",fields: [sender_id],references: [id])
+  sender_id String
+  reciever user_model @relation(name: "Members",fields:[reciver_id],references: [id])
+  reciver_id String
 }
 
 model home_Member{

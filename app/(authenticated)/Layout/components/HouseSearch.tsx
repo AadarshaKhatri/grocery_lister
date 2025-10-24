@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { useEffect, useState } from "react"
 import CreateHome from "./CreateHome"
+import Invitation from "./Invitation"
 
 const HouseSearch = () => {
   const [role,setRole] = useState<string>("")
@@ -56,7 +57,7 @@ const HouseSearch = () => {
             <Tabs defaultValue="join" className="w-full flex flex-col ">
               {/* Tabs header */}
               <TabsList className="bg-primary/0 gap-x-2 flex justify-end items-end">
-                <TabsTrigger value="join" className="">Join a House (99+)</TabsTrigger>
+                <TabsTrigger value="join" className="">Invitation (99+)</TabsTrigger>
                 <TabsTrigger value="create" className="">Create House (0)</TabsTrigger>
               </TabsList>
 
@@ -87,7 +88,7 @@ const HouseSearch = () => {
 
             {/* Invited tab content */}
             <TabsContent value="invited" className="w-full pt-5">
-
+              <Invitation/>
               {/* Hosue Options */}
               <div className="w-full flex flex-col justify-center items-center gap-2">
 

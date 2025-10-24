@@ -13,3 +13,104 @@ export const InitalActionState : ActionState = {
 export type ErrorType = {
   message:string,
 }
+
+// ==========================
+// Enums
+// ==========================
+export enum UserRoles {
+  MEMBER = "MEMBER",
+  NONMEMBER = "NONMEMBER",
+  ADMIN = "ADMIN",
+}
+
+export enum Split_Status {
+  NOT_COMPLETED = "NOT_COMPLETED",
+  COMPLETED = "COMPLETED",
+}
+
+// ==========================
+// Models
+// ==========================
+
+export interface UserModel {
+  id: string;
+  name: string;
+  email: string;
+  role: UserRoles;
+  in_house: boolean;
+  password: string;
+  pfp?: string | null;
+  createdAt: Date;
+  updatedAt: Date;
+
+  // Relations
+  Home?: Home[];
+  member?: HomeMember[];
+  buyer?: Groceries[];
+  splits?: Splits[];
+  InvitationSent?: Invitation[];
+  InvitationReceived?: Invitation[];
+}
+
+export interface Home {
+  id: string;
+  name: string;
+  admin_id: string;
+  created: Date;
+
+  // Relations
+  admin?: UserModel;
+  members?: HomeMember[];
+  Invitation?: Invitation[];
+}
+
+export interface Invitation {
+  id: string;
+  house_id: string;
+  sender_id: string;
+  reciver_id: string;
+
+  // Relations
+  house?: Home;
+  sender?: UserModel;
+  reciever?: UserModel;
+}
+
+export interface HomeMember {
+  id: string;
+  house_id: string;
+  member_id: string;
+  joined_at: Date;
+
+  // Relations
+  house?: Home;
+  member?: UserModel;
+}
+
+export interface Groceries {
+  id: string;
+  shop_name: string;
+  month?: string | null;
+  price: number;
+  buyer_id: string;
+  status: Split_Status;
+  created_At: Date;
+
+  // Relations
+  bought_by?: UserModel;
+  splits?: Splits[];
+}
+
+export interface Splits {
+  id: string;
+  user_id: string;
+  groc_id: string;
+  share_amount: number;
+  paid_amount: number;
+  created_at: Date;
+
+  // Relations
+  user?: UserModel;
+  groc?: Groceries;
+}
+

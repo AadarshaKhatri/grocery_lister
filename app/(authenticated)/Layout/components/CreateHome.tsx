@@ -8,7 +8,7 @@ import { InitalActionState } from "@/lib/types"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import axios from "axios"
-import { DeleteIcon, RemoveFormatting, Trash2 } from "lucide-react"
+import {Trash2 } from "lucide-react"
 
 interface UserType {
   name: string

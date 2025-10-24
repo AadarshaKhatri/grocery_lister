@@ -8,6 +8,9 @@ export async function GET(){
     const user = await getUserRole()
     if(user?.role ==="ADMIN" ){
       const users = await prisma.user_model.findMany({
+        where:{
+          in_house:false,
+        },
         include:{
           buyer:false,
           Home:false,
