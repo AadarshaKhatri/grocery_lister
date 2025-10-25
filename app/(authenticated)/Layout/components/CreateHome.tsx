@@ -3,7 +3,7 @@
 import { Input } from "@/components/ui/input"
 import { Label } from "@radix-ui/react-label"
 import { useActionState, useEffect, useState } from "react"
-import { createHome } from "../../actions/home"
+import { createHome } from "../../actions/home_action"
 import { InitalActionState } from "@/lib/types"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"

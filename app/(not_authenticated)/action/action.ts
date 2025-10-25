@@ -57,12 +57,12 @@ export const LoginUser = async (
 
     await createSession(FoundUser.id, FoundUser.role)
 
-    revalidatePath("/", "layout")
-    redirect("/dashboard")
   } catch (err) {
     console.error(err)
     return { success: false, message: null, error: "Failed to log in" }
   }
+  revalidatePath("/", "layout")
+  redirect("/dashboard")
 }
 
 
@@ -103,13 +103,15 @@ export const RegisterUser = async(prevstate:ActionState,formdata:FormData)  : Pr
         message:null,
       }
     }
-    const FoundUser = await prisma.user_model.findUnique({
+    const FoundUser = await prisma.user_model.findFirst({
       where:{
-        email:email,
-        
+        OR:[
+          {email:email},
+          {name:username}
+        ],
       }
     })
-    if(FoundUser !== null){
+    if(FoundUser){
       return {
         success:false,
         error:"User Already Exists!",

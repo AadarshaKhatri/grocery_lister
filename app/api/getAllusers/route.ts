@@ -1,4 +1,4 @@
-import { getUserRole } from "@/app/(not_authenticated)/session"
+import { getUserId, getUserRole } from "@/app/(not_authenticated)/session"
 import prisma from "@/lib/prisma"
 import { NextResponse } from "next/server"
 
@@ -6,10 +6,14 @@ import { NextResponse } from "next/server"
 export async function GET(){
   try{
     const user = await getUserRole()
+    const user_id = await getUserId()
     if(user?.role ==="ADMIN" ){
       const users = await prisma.user_model.findMany({
         where:{
           in_house:false,
+          NOT:{
+            id:String(user_id)
+          }
         },
         include:{
           buyer:false,

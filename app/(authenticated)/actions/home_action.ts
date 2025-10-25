@@ -82,8 +82,24 @@ export async function createHome(prevState:ActionState,formdata:FormData):Promis
         }
       })
 
+      //Creating the Members for the house
+      await prisma.home_Member.create({
+        data:{
+          house:{
+            connect:{
+              id:home.id
+            }
+          },
+          member:{
+            connect:{
+              id:String(userID),
+            }
+          }
+        }
+      })
       //Creating Invitation for the users
       await prisma.$transaction(
+      
         memebers_id.map((memeber_id)=>
           prisma.invitation.create({
             data:{
@@ -151,23 +167,126 @@ export async function updateHome(prevState:ActionState,formdata:FormData){
   }
 }
 
-export async function acceptInvitation(prevState:ActionState,formdata:FormData){
+export async function acceptInvitation(prevState:ActionState,formdata:FormData) : Promise<ActionState>{
   console.log("FormData: ",formdata)
   try{
     const user_id = formdata.get('user_id') as string
-    
-    if (!user_id){
+    const invitation_id = formdata.get("id") as string
+    const house_id = formdata.get("house_id") as string
+    if (!user_id && !invitation_id && !house_id){
       return{
-        s
-      }
+        success:false,
+        error:"User ID not foudn!",
+        message:null
     }
+  }
+  await prisma.$transaction([
+    prisma.home_Member.create({
+      data:{
+        house:{
+          connect:{
+            id:house_id
+          }
+        },
+        member:{
+          connect:{
+            id:user_id
+          },
+        }
+      }
+    }),
+    prisma.user_model.update({
+      where:{
+        id:String(user_id),
+      },
+      data:{
+        in_house:true,
+        role:"MEMBER"
+      }
+    }),
+     prisma.invitation.delete({
+      where:{
+        id:String(invitation_id),
+      }
+    }),
+  ])
+  return{
+    success:true,
+    error:null,
+    message:"Moving you insdie the house"
+  }
   }catch(error){
       console.log(error)
       return{
-        succces:false,
-        messgage:null,
+        success:false,
+        message:null,
         error:"Failed to Accept Invite"
       
+    }
+  }
+  revalidatePath("/dashboard","page")
+  redirect("/dashboard")
+}
+
+export async function sendRequest(prevState:ActionState,formdata:FormData):Promise<ActionState>{
+  console.log("Form Data", formdata)
+  try{
+    const house_name = formdata.get("house_name") as string
+    const house_id = formdata.get("house_id") as string
+    const sender_id = await getUserId()
+    const receiver_id = formdata.get("reciver_id") as string
+
+    if (!house_id && !sender_id && !receiver_id && house_name){
+      return{
+        success:false,
+        error:"Failed to get ID!",
+        message:null
+      }
+    }
+    const found_request = await prisma.invitation.findFirst({
+      where:{
+        house_id:house_id,
+        sender_id:String(sender_id),
+      }
+    })
+
+    if (found_request !== null){
+      return {
+        success:false,
+        error:"You have already sent the request",
+        message:null
+      }
+    }
+    await prisma.invitation.create({
+      data:{
+        house:{
+          connect:{
+            id:house_id
+          }
+        },
+        sender:{
+          connect:{
+            id:String(sender_id),
+          }
+        },
+        reciever:{
+          connect:{
+            id:String(receiver_id),
+          }
+        }
+      }
+    })
+    return{
+      success:true,
+      message:`Request has been sent to ${house_name}`,
+      error:null,
+    }
+  }catch(error){
+    console.log(error)
+    return{
+      success:false,
+      message:null,
+      error:"Failed to send request!"
     }
   }
 }
