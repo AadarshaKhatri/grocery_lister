@@ -65,9 +65,7 @@ export async function deleteSession() {
 export const  getUser = cache(async() =>{
   const session = await verifySession()
   if (!session) {
-    return {
-      message:"Failed to verify session!"
-    }
+    return null
   }
 
   try{
@@ -78,12 +76,8 @@ export const  getUser = cache(async() =>{
     )
   return user
   }catch(error){
-    return {
-      message:"Failed to get User!",
-      success:true,
-      error:error,
-
-    }
+    console.log(error)
+    return null
   }
 })
 

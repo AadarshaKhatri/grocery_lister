@@ -87,7 +87,7 @@ export async function updateGrocery(prevState:ActionState,formdata:FormData):Pro
       }
     }
 
-    if(user === "ADMIN"){
+    if(user.role === "ADMIN"){
       const found_groc = await prisma.groceries.findUnique({
         where:{
           id:groceries_id,

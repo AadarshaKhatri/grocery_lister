@@ -31,7 +31,7 @@ const InvitationCard = () => {
 
   useEffect(() => {
     if (state?.success === false) toast.error(state?.error)
-    if (state?.success === true) toast.success(state?.message)
+    if (state?.success === true) toast.success("Moving you inside the house")
   }, [state])
 
   return (

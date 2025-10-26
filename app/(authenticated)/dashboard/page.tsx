@@ -3,50 +3,52 @@
 import { Button } from "@/components/ui/button"
 import GroceryTable from "../Layout/components/GroceryTable"
 import LayoutWrapper from "../Layout/LayoutWrapper"
-import { HouseIcon } from "lucide-react"
 import { useEffect, useState } from "react"
-import {  getUserRole } from "@/app/(not_authenticated)/session"
-import { toast } from "sonner"
+import {  getUser } from "@/app/(not_authenticated)/session"
 import HouseSearch from "../Layout/components/HouseSearch"
+import InvitationCard from "../Layout/components/Invitation_Card"
+import { user_model } from "@/app/generated/prisma"
+import { toast } from "sonner"
+import HeaderSec from "../Layout/components/HeaderSec"
+import HouseInfo from "../Layout/components/HouseInfo"
 
 
 const Dashboard = () => {
 
-  const [userRole, setUserRole] = useState<string>("")
-  const [InsideHouse,setInsideHouse] = useState<boolean|null>()
+  const [user, setUser] = useState<user_model | null>(null)
 
   useEffect(()=>{
-    async function getRole() {
-      const user = await getUserRole()
+    async function fetch_user_information() {
+      const user = await getUser()
+      if(user === null){
+        setUser(null)
+        toast.error("Failed to get User Information!")
+      
+      }
       if(user){
-        setUserRole(user.role)
-        setInsideHouse(user.in_house)
-      }else{
-        setUserRole("")
-        setInsideHouse(false)
-        toast.error("No role found for user!")
+        setUser(user)
       }
     }
-    getRole()
-  },[userRole])
+    fetch_user_information()
+  },[])
   return (
     <LayoutWrapper>
       {
-         !InsideHouse ?
+         !user?.in_house ?
         (
         <HouseSearch/>
         )
         :
         (
-          <div>
-            <div className="flex gap-2">
-              <HouseIcon className="w-5 h-5"/>
-              <p>{userRole || "No role"}</p>
+          <div className="w-full">
+            <div className="flex gap-2 w-full">
+             <HeaderSec/>
             </div>
-            <div className="w-full">
-              <h1 className="text-sm md:text-9xl py-20">Splitter UI</h1>
 
-            </div>
+            <div className="w-full">
+              <HouseInfo/>
+              </div>
+
             <div className="pb-10 flex flex-row justify-between items-center">
               <div>
                 <h4>Groceries Table</h4>

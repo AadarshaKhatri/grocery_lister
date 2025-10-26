@@ -210,11 +210,7 @@ export async function acceptInvitation(prevState:ActionState,formdata:FormData) 
       }
     }),
   ])
-  return{
-    success:true,
-    error:null,
-    message:"Moving you insdie the house"
-  }
+
   }catch(error){
       console.log(error)
       return{

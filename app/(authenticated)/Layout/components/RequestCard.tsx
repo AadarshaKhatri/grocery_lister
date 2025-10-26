@@ -4,7 +4,6 @@ import axios from "axios"
 import { useActionState, useEffect, useState } from "react"
 import { sendRequest } from "../../actions/home_action"
 import { toast } from "sonner"
-import { revalidatePath } from "next/cache"
 
 const RequestCard = () => {
   const [request,setRequest] = useState<Home []|null>([])
@@ -12,7 +11,6 @@ const RequestCard = () => {
   useEffect(()=>{
     async function fetch_data(){
       const request = await (await axios.get("/api/getAllHouses")).data
-       console.log("Invitation Data",request)
        if (!request.data || request.data.length === 0) {
         setRequest(null)
         return
