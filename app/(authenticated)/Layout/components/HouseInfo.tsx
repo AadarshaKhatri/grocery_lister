@@ -31,7 +31,7 @@ const HouseInfo = () => {
                 <InvitationCard/>
             </div>
             : 
-            null
+            <div className="order-1">I displayed this message to check</div>
           }
       </div>
       </section>

@@ -52,7 +52,7 @@ const RequestCard = () => {
            <div className="w-full flex flex-col justify-center items-center gap-2">
               <div className="w-full border-b-2 flex justify-between items-center p-5 md:p-8">
                 <div className="flex flex-col gap-2">
-                  <p className="text-sm md:text-md sm:w-60 md:w-max">No Houses Available to Join! See request tab for invitation</p>
+                  <p className="text-sm md:text-md sm:w-60 md:w-max">No Houses Available to Join! See invitation tab for invitation</p>
                 </div>
               </div>
             </div>

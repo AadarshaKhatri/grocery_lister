@@ -170,47 +170,49 @@ export async function updateHome(prevState:ActionState,formdata:FormData){
 export async function acceptInvitation(prevState:ActionState,formdata:FormData) : Promise<ActionState>{
   console.log("FormData: ",formdata)
   try{
+    const userRole = await getUserRole()
     const user_id = formdata.get('user_id') as string
     const invitation_id = formdata.get("id") as string
     const house_id = formdata.get("house_id") as string
-    if (!user_id && !invitation_id && !house_id){
+    if (!user_id && !invitation_id && !house_id && !userRole){
       return{
         success:false,
         error:"User ID not foudn!",
         message:null
     }
   }
-  await prisma.$transaction([
-    prisma.home_Member.create({
-      data:{
-        house:{
-          connect:{
-            id:house_id
-          }
-        },
-        member:{
-          connect:{
-            id:user_id
-          },
-        }
-      }
-    }),
-    prisma.user_model.update({
-      where:{
-        id:String(user_id),
-      },
-      data:{
-        in_house:true,
-        role:"MEMBER"
-      }
-    }),
-     prisma.invitation.delete({
-      where:{
-        id:String(invitation_id),
-      }
-    }),
-  ])
 
+
+    await prisma.$transaction([
+      prisma.home_Member.create({
+        data:{
+          house:{
+            connect:{
+              id:house_id
+            }
+          },
+          member:{
+            connect:{
+              id:user_id
+            },
+          }
+        }
+      }),
+      prisma.user_model.update({
+        where:{
+          id:String(user_id),
+        },
+        data:{
+          in_house:true,
+          role:"  "
+        }
+      }),
+       prisma.invitation.delete({
+        where:{
+          id:String(invitation_id),
+        }
+      }),
+    ])
   }catch(error){
       console.log(error)
       return{
