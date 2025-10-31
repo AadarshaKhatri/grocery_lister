@@ -103,6 +103,7 @@ export async function createHome(prevState:ActionState,formdata:FormData):Promis
         memebers_id.map((memeber_id)=>
           prisma.invitation.create({
             data:{
+             
               house:{
                 connect:{
                   id:home.id
@@ -118,6 +119,7 @@ export async function createHome(prevState:ActionState,formdata:FormData):Promis
                   id:String(memeber_id)
                 }
               },
+              
             }
           })
         )
@@ -181,9 +183,20 @@ export async function acceptInvitation(prevState:ActionState,formdata:FormData) 
         message:null
     }
   }
+  const found_user = await prisma.user_model.findUnique({
+    where:{
+      id:user_id,
+    }
+  })
+  if (!found_user){
+    return{
+      success:false,
+      error:"Failed to fetch the user!",
+      message:null
+    }
+  }
 
-
-    await prisma.$transaction([
+    const result = await prisma.$transaction([
       prisma.home_Member.create({
         data:{
           house:{
@@ -204,7 +217,7 @@ export async function acceptInvitation(prevState:ActionState,formdata:FormData) 
         },
         data:{
           in_house:true,
-          role:"  "
+          role:found_user?.role ==="ADMIN" ? "ADMIN" : "MEMBER"
         }
       }),
        prisma.invitation.delete({
@@ -213,6 +226,7 @@ export async function acceptInvitation(prevState:ActionState,formdata:FormData) 
         }
       }),
     ])
+    console.log("Acceptance Result: ", result)
   }catch(error){
       console.log(error)
       return{

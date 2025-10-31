@@ -51,6 +51,8 @@ model invitation{
   sender_id String
   reciever user_model @relation(name: "Members",fields:[reciver_id],references: [id])
   reciver_id String
+  type Inv_Type @default(INVITATION)
+  createdAt DateTime @default(now())
 }
 
 model home_Member{
@@ -93,6 +95,10 @@ enum UserRoles {
   ADMIN
 }
 
+enum Inv_Type { 
+  REQUEST
+  INVITATION
+}
 enum Split_Status {
   NOT_COMPLETED
   COMPLETED
