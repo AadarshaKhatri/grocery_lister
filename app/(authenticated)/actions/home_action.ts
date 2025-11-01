@@ -4,7 +4,6 @@ import {  getUserId, getUserRole } from "@/app/(not_authenticated)/session"
 import prisma from "@/lib/prisma"
 import { ActionState } from "@/lib/types"
 import { HomeSchema } from "@/lib/zod-schemas/home"
-import { Truck } from "lucide-react"
 
 import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"

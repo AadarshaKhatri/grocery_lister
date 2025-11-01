@@ -20,13 +20,13 @@ const HouseInfo = () => {
   },[])
   return (
     <section className="w-full">
-      <div className="w-full flex flex-col md:flex-row justify-between items-center gap-2 md:h-80"> 
+      <div className="w-full flex flex-col md:flex-row justify-end items-center gap-2 "> 
           <div className=" order-2 md:order-1 w-full">
-            <h1 className="text-sm md:text-9xl py-20">Splitter UI</h1>
+            <h1 className="text-sm md:text-9xl w-full">Splitter UI</h1>
           </div>
           {
             userRole === "ADMIN" &&
-              <div className="order-1 md:order-2 flex flex-col w-full md:w-1/2 overflow-y-auto scrollbar-hide">
+              <div className="order-1 md:order-2 flex flex-col w-full max-h-[400px] md:w-3/4 overflow-y-auto scrollbar-hide">
                 <PendingRequest/>
             </div>
           }

@@ -79,7 +79,7 @@ const PendingRequest = () => {
                   </div>
 
                   {/* Action Buttons */}
-                  <div className="flex flex-row gap-3">
+                  <div className="flex w-full flex-row gap-10 md:gap-3 justify-center items-center">
                     <form action={acceptInvitationState}>
                       <input defaultValue={req.house_id} name="house_id" hidden />
                       <input defaultValue={req.reciver_id} name="reciver_id" hidden />
