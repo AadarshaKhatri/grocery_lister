@@ -4,6 +4,7 @@ import {  getUserId, getUserRole } from "@/app/(not_authenticated)/session"
 import prisma from "@/lib/prisma"
 import { ActionState } from "@/lib/types"
 import { HomeSchema } from "@/lib/zod-schemas/home"
+import { Truck } from "lucide-react"
 
 import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
@@ -38,8 +39,7 @@ export async function createHome(prevState:ActionState,formdata:FormData):Promis
     const existingUsers = await prisma.user_model.findMany({
           where: { id: { in: memebers_id.map(id => String(id)) } }
         });
-    
-    console.log("These are the existing users: ",existingUsers)
+
     if(!existingUsers){
       return{
         success:false,
@@ -53,6 +53,8 @@ export async function createHome(prevState:ActionState,formdata:FormData):Promis
         name:house_name,
       },
     })
+
+
 
     if (FoundHome !== null){
       return{
@@ -94,7 +96,8 @@ export async function createHome(prevState:ActionState,formdata:FormData):Promis
             connect:{
               id:String(userID),
             }
-          }
+          },
+
         }
       })
       //Creating Invitation for the users
@@ -119,12 +122,21 @@ export async function createHome(prevState:ActionState,formdata:FormData):Promis
                   id:String(memeber_id)
                 }
               },
-              
+              type:"INVITATION"
             }
           })
+         
         )
       )
-    console.log("These are the existing users after update: ",existingUsers)
+    
+    //Deleteing the requests and invitation after creating house
+    await prisma.invitation.deleteMany({
+      where:{
+        OR:[
+          {sender_id:String(userID)},
+        ]
+      }
+    })
     }else{
       return{
         success:false,
@@ -169,14 +181,16 @@ export async function updateHome(prevState:ActionState,formdata:FormData){
   }
 }
 
-export async function acceptInvitation(prevState:ActionState,formdata:FormData) : Promise<ActionState>{
+export async function acceptPendingInvitation(prevState:ActionState,formdata:FormData) : Promise<ActionState>{
   console.log("FormData: ",formdata)
   try{
     const userRole = await getUserRole()
-    const user_id = formdata.get('user_id') as string
+    const reciver_id = formdata.get('reciver_id') as string
     const invitation_id = formdata.get("id") as string
     const house_id = formdata.get("house_id") as string
-    if (!user_id && !invitation_id && !house_id && !userRole){
+    const sender_id = formdata.get("sender_id") as string
+    const sender_name = formdata.get("sender_name") as string
+    if (!reciver_id && !sender_id && !invitation_id && !house_id && !userRole && !sender_name){
       return{
         success:false,
         error:"User ID not foudn!",
@@ -185,7 +199,7 @@ export async function acceptInvitation(prevState:ActionState,formdata:FormData) 
   }
   const found_user = await prisma.user_model.findUnique({
     where:{
-      id:user_id,
+      id:String(sender_id),
     }
   })
   if (!found_user){
@@ -196,7 +210,7 @@ export async function acceptInvitation(prevState:ActionState,formdata:FormData) 
     }
   }
 
-    const result = await prisma.$transaction([
+   await prisma.$transaction([
       prisma.home_Member.create({
         data:{
           house:{
@@ -206,27 +220,92 @@ export async function acceptInvitation(prevState:ActionState,formdata:FormData) 
           },
           member:{
             connect:{
-              id:user_id
+              id:String(sender_id)
             },
-          }
+          },
+
         }
       }),
       prisma.user_model.update({
         where:{
-          id:String(user_id),
+          id:String(sender_id),
         },
         data:{
           in_house:true,
           role:found_user?.role ==="ADMIN" ? "ADMIN" : "MEMBER"
         }
       }),
-       prisma.invitation.delete({
+      prisma.invitation.deleteMany({
         where:{
-          id:String(invitation_id),
+          type:"REQUEST",
+          OR:[
+            {sender_id:String(sender_id)},
+            {reciver_id:String(sender_id)}
+          ]
         }
       }),
     ])
-    console.log("Acceptance Result: ", result)
+
+  }catch(error){
+      console.log(error)
+      return{
+        success:false,
+        message:null,
+        error:"Failed to Accept Invite"
+      
+    }
+  }
+  revalidatePath("/dashboard","page")
+  redirect("/dashboard")
+
+}
+
+export async function acceptInvitation(prevState:ActionState,formdata:FormData) : Promise<ActionState>{
+  console.log("FormData: ",formdata)
+  try{
+    const user_id = formdata.get('user_id') as string
+    const invitation_id = formdata.get("id") as string
+    const house_id = formdata.get("house_id") as string
+    if (!user_id && !invitation_id && !house_id){
+      return{
+        success:false,
+        error:"User ID not foudn!",
+        message:null
+    }
+  }
+  await prisma.$transaction([
+    prisma.home_Member.create({
+      data:{
+        house:{
+          connect:{
+            id:house_id
+          }
+        },
+        member:{
+          connect:{
+            id:user_id
+          },
+        }
+      }
+    }),
+    prisma.user_model.update({
+      where:{
+        id:String(user_id),
+      },
+      data:{
+        in_house:true,
+        role:"MEMBER"
+      }
+    }),
+    prisma.invitation.deleteMany({
+      where:{
+        OR:[
+          {sender_id:String(user_id)},
+          {reciver_id:String(user_id)}
+        ]
+      }
+    }),
+  ])
   }catch(error){
       console.log(error)
       return{
@@ -285,7 +364,8 @@ export async function sendRequest(prevState:ActionState,formdata:FormData):Promi
           connect:{
             id:String(receiver_id),
           }
-        }
+        },
+        type:"REQUEST",
       }
     })
     return{
@@ -301,4 +381,39 @@ export async function sendRequest(prevState:ActionState,formdata:FormData):Promi
       error:"Failed to send request!"
     }
   }
+  revalidatePath("/dashboard","page")
+  redirect("/dashboard")
+}
+
+
+export async function rejectRequest(prevState:ActionState,formdata:FormData):Promise<ActionState>{
+  console.log("Form Data : ", formdata)
+  try{
+    const id = formdata.get("id") as string 
+
+    if (!id){
+      return {
+        success:false,
+        error:"House Id not found!",
+        message:null
+      }
+    }
+
+    await prisma.invitation.deleteMany({
+      where:{
+        type:"REQUEST",
+        id:String(id)
+      }
+    })
+    
+  }catch(error){
+    console.log(error)
+    return{
+      success:false,
+      error:"Failed to Reject the request!",
+      message:null
+    }
+  }
+  revalidatePath("/dashboard","page")
+  redirect("/dashboard")
 }

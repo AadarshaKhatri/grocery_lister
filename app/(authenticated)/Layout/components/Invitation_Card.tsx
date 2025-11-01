@@ -17,7 +17,6 @@ const InvitationCard = () => {
 
     async function fetch_invitation(){
        const invitation = await (await axios.get("/api/getInvitations")).data
-       console.log("Invitation Data",invitation)
        if (invitation.data.length === 0) {
         setInv(null)
         return

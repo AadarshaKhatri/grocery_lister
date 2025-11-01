@@ -1,8 +1,8 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import InvitationCard from "./Invitation_Card"
 import { getUserRole } from "@/app/(not_authenticated)/session"
+import PendingRequest from "./PendingRequest"
 
 
 const HouseInfo = () => {
@@ -25,13 +25,10 @@ const HouseInfo = () => {
             <h1 className="text-sm md:text-9xl py-20">Splitter UI</h1>
           </div>
           {
-            userRole === "ADMIN" ? 
+            userRole === "ADMIN" &&
               <div className="order-1 md:order-2 flex flex-col w-full md:w-1/2 overflow-y-auto scrollbar-hide">
-                <p>You have pending request from user over here</p>
-                <InvitationCard/>
+                <PendingRequest/>
             </div>
-            : 
-            <div className="order-1">I displayed this message to check</div>
           }
       </div>
       </section>

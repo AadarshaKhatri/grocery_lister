@@ -69,11 +69,13 @@ export interface Invitation {
   house_id: string;
   sender_id: string;
   reciver_id: string;
-
+  createdAt: Date
+  tpye:string,
   // Relations
   house?: Home;
   sender?: UserModel;
   reciever?: UserModel;
+ 
 }
 
 export interface HomeMember {

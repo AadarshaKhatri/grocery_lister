@@ -7,6 +7,13 @@ export async function GET(){
   try{
     const user = await getUserRole()
     const user_id = await getUserId()
+    if(!user_id){
+    return NextResponse.json({
+      message:"Unauthorized",
+    },{
+      status:401
+    })
+  }
     if(user?.role ==="ADMIN" ){
       const users = await prisma.user_model.findMany({
         where:{

@@ -7,7 +7,13 @@ export async function GET(){
 
   try{
     const user = await getUserId()
-
+    if(!user){
+    return NextResponse.json({
+      message:"Unauthorized",
+    },{
+      status:401
+    })
+  }
     const data = await prisma.home_Member.findFirst({
       where:{
         member:{

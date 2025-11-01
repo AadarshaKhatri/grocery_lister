@@ -5,9 +5,16 @@ import { NextResponse } from "next/server";
 export async function GET(){
   try{
     const userID = await getUserId()
-
+    if(!userID){
+    return NextResponse.json({
+      message:"Unauthorized",
+    },{
+      status:401
+    })
+  }
     const invitation = await prisma.invitation.findMany({
       where:{
+      type:"INVITATION",
       reciver_id:{
         equals:String(userID)
       },
