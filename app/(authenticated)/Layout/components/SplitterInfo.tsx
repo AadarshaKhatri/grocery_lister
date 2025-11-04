@@ -1,5 +1,6 @@
+import { HomeMember } from "@/lib/types";
 import { Avatar, AvatarFallback, AvatarImage } from "@radix-ui/react-avatar";
-import React from "react";
+import React, { useState } from "react";
 
 const members = [
   {
@@ -48,6 +49,8 @@ const members = [
 
 
 const SplitterInfo = () => {
+
+  const [notInUse_members,setMembers] = useState<HomeMember[] | null>()
   return (
         <section className="w-full p-2">
           <div className="flex flex-col justify-center items-center gap-7 md:gap-12">
