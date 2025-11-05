@@ -1,6 +1,5 @@
 "use client"
 
-import { Button } from "@/components/ui/button"
 import GroceryTable from "../Layout/components/GroceryTable"
 import LayoutWrapper from "../Layout/LayoutWrapper"
 import { useEffect, useState } from "react"
@@ -10,6 +9,7 @@ import { user_model } from "@/app/generated/prisma"
 import { toast } from "sonner"
 import HeaderSec from "../Layout/components/HeaderSec"
 import HouseInfo from "../Layout/components/HouseInfo"
+import AddGroceries from "../Layout/components/AddGroceries"
 
 
 const Dashboard = () => {
@@ -52,7 +52,7 @@ const Dashboard = () => {
               <div>
                 <h4>Groceries Table</h4>
               </div>
-              <Button>Add Groceries</Button>
+              <AddGroceries/>
               
             </div>
             {/* Table Componenet*/}

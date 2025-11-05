@@ -13,10 +13,9 @@ export async function createGrocery(prevStaet:ActionState,formdata:FormData): Pr
     try{
     const shop = formdata.get("shop") as string
     const price = formdata.get("price") as string
-    const month = formdata.get("price") as string
     
     const buyer_id = await getUserId()
-    if(!shop || !price || !month || !buyer_id){
+    if(!shop || !price || !buyer_id){
       return {
         error:"Failed to get data for the groceries!",
         success:false,
@@ -27,7 +26,7 @@ export async function createGrocery(prevStaet:ActionState,formdata:FormData): Pr
     const {success,error} = GroceriesSchema.safeParse({
         shop_name:shop,
         price:Number(price),
-        month:month,
+        month:"month",
         buyer_id:buyer_id
     })
 
@@ -43,7 +42,7 @@ export async function createGrocery(prevStaet:ActionState,formdata:FormData): Pr
     data:{
       shop_name:shop,
       price:Number(price),
-      month:month,
+      month:"month",
       status:"NOT_COMPLETED",
       bought_by:{
         connect:{

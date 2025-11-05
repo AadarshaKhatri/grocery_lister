@@ -56,12 +56,12 @@ const GroceryTable = () => {
       {
         loading == true ? 
        <div className="min-w-full flex-col justify-center items-center table-auto border-separate border-spacing-y-2 animate-pulse">
-  {/* Table Caption Skeleton */}
-  <div className="h-6 w-1/3 bg-primary/20 rounded mb-5 mx-auto"></div>
+          {/* Table Caption Skeleton */}
+          <div className="h-6 w-1/3 bg-primary/20 rounded mb-5 mx-auto"></div>
 
-  {/* Table Header Skeleton */}
-  <div className="flex justify-between bg-primary/10  px-4 py-6 mb-2">
-  </div>
+          {/* Table Header Skeleton */}
+          <div className="flex justify-between bg-primary/10  px-4 py-6 mb-2">
+          </div>
 
   {/* Table Body Skeleton Rows */}
           {[1, 2, 3, 4, 5].map((_, idx) => (
