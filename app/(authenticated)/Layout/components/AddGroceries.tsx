@@ -25,12 +25,26 @@ import { useActionState, useEffect, useState } from "react"
 import { createGrocery } from "../../actions/grocery_action"
 import { InitalActionState } from "@/lib/types"
 import { toast } from "sonner"
+import { getUserHouseID } from "@/app/(not_authenticated)/session"
 
 
 const AddGroceries = () => {
   const [selectedStore,setSelectedStore] = useState<string>("") 
   const [state,createGroceryState] = useActionState(createGrocery,InitalActionState)
+  const [house_id,setHouseId] = useState<string>("")
 
+  useEffect(()=>{
+    async function fetch_house_id(){
+      const id = await getUserHouseID()
+      console.log("This is the id",id)
+      if(!id){
+        setHouseId("")
+        return
+      }
+      setHouseId(id)
+    }
+    fetch_house_id()
+  })
   useEffect(()=>{
     if (state.success === false){
       toast.error(state.error)
@@ -55,6 +69,7 @@ const AddGroceries = () => {
               <form action={createGroceryState}>
                 <div className="grid gap-4">
                   <div className="grid gap-3">
+                    <Input type="hidden" defaultValue={house_id} name="house_id"/>
                     <Label htmlFor="shop">Select Store</Label>
                       <Select value={selectedStore} onValueChange={(value)=>{
                         setSelectedStore(value)

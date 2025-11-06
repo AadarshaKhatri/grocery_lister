@@ -93,6 +93,7 @@ const GroceryTable = () => {
               <TableHead className="hidden md:flex items-center text-right py-10">Grocery ID</TableHead>
               <TableHead>Bought By</TableHead>
               <TableHead>Shop Name</TableHead>
+              
               <TableHead className=" hidden md:flex font-medium pt-2">Date</TableHead>
             
               <TableHead >Amount</TableHead>

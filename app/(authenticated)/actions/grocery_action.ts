@@ -10,7 +10,7 @@ import { redirect } from "next/navigation"
 
 
 export async function createGrocery(prevState:ActionState,formdata:FormData): Promise<ActionState>{
-  console.log("Create Grocery Hit!")
+    console.log("Form Data:",formdata)  
     try{
     const month = ["January","February","March","April","May","June","July","August","September","October","November","December"];
     const shop = formdata.get("shop") as string
@@ -152,6 +152,13 @@ export async function deleteGrocery(id:string){
       }
     })
 
+    revalidatePath("/dashboard","layout")
+    return{
+      success:true,
+      error:null,
+      message:"Grocery Deleted Successfully"
+    }
+
   }catch(error){
     console.log(error)
     return{
@@ -160,6 +167,4 @@ export async function deleteGrocery(id:string){
       message:null
     }
   }
-  revalidatePath("/dashboard","page")
-  redirect("/dashboard")
 }

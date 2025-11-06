@@ -133,3 +133,27 @@ export const getUserRole = cache(async()=>{
     return null
   }
 })
+
+export const getUserHouseID = cache(async()=>{
+
+  const session = await verifySession()
+
+  if (!session){
+    return null
+  }
+  try{
+
+    const house = await prisma.home.findFirst({
+      where:{
+        OR:[
+          {admin_id:String(session.id)},
+          {members:{some:{id:String(session.id)}}}
+        ]
+      }
+    })
+    return house?.id
+  }catch(error){
+    console.log(error)
+    return null
+  }
+})
