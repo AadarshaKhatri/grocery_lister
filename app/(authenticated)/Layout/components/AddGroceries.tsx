@@ -1,4 +1,4 @@
-
+"use client"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -21,14 +21,26 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { useState } from "react"
+import { useActionState, useEffect, useState } from "react"
+import { createGrocery } from "../../actions/grocery_action"
+import { InitalActionState } from "@/lib/types"
+import { toast } from "sonner"
 
 
 const AddGroceries = () => {
-  const [selectedStore,setSelectedStore] = useState<string>("")
+  const [selectedStore,setSelectedStore] = useState<string>("") 
+  const [state,createGroceryState] = useActionState(createGrocery,InitalActionState)
+
+  useEffect(()=>{
+    if (state.success === false){
+      toast.error(state.error)
+    }
+    if (state.success !== false) {
+      toast.success("Grocery Created! Updating Table.... ")
+    }
+  },[state])
   return (
   <Dialog>
-      <form>
         <DialogTrigger asChild>
           <Button variant="default">Add Groceries</Button>
         </DialogTrigger>
@@ -39,41 +51,44 @@ const AddGroceries = () => {
               Once you have filled out every detial. Click create when you&apos;re done.
             </DialogDescription>
           </DialogHeader>
-          <div className="grid gap-4">
-            <div className="grid gap-3">
-              <Label htmlFor="shop">Select Store</Label>
-                <Select onValueChange={(value)=>{
-                  setSelectedStore(value)
-                }}>
-                  <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Eg; Woolworhts" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectGroup>
-                      <SelectLabel  >Shops</SelectLabel>
-                      <SelectItem value="Lumbini Gorceries">Lumbini Groceries</SelectItem>
-                      <SelectItem value="Haat Bazar">Haat Bazzar</SelectItem>
-                      <SelectItem value="Woolworths">Woolies</SelectItem>
-                      <SelectItem value="Coles">Coles</SelectItem>
-                      <SelectItem value="Others">Others...</SelectItem>
-                    </SelectGroup>
-                  </SelectContent>
-                </Select>
-                <Input type="hidden" name="shop" value={selectedStore}/>n  
-            </div>
-            <div className="grid gap-3">
-              <Label htmlFor="amount">Amount</Label>
-              <Input type="text" id="amount" name="amount" placeholder="eg: 40"/>
-            </div>
-          </div>
-          <DialogFooter>
-            <DialogClose asChild>
-              <Button variant="outline">Cancel</Button>
-            </DialogClose>
-            <Button type="submit">Save changes</Button>
-          </DialogFooter>
+          {/* Form for user */}
+              <form action={createGroceryState}>
+                <div className="grid gap-4">
+                  <div className="grid gap-3">
+                    <Label htmlFor="shop">Select Store</Label>
+                      <Select value={selectedStore} onValueChange={(value)=>{
+                        setSelectedStore(value)
+                      }}>
+                        <SelectTrigger className="w-full">
+                          <SelectValue placeholder="Eg; Woolworhts" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectGroup>
+                            <SelectLabel  >Shops</SelectLabel>
+                            <SelectItem value="Lumbini Gorceries">Lumbini Groceries</SelectItem>
+                            <SelectItem value="Haat Bazar">Haat Bazzar</SelectItem>
+                            <SelectItem value="Woolworths">Woolies</SelectItem>
+                            <SelectItem value="Coles">Coles</SelectItem>
+                            <SelectItem value="Kmart">Kmart</SelectItem>
+                            <SelectItem value="Others">Others...</SelectItem>
+                          </SelectGroup>
+                        </SelectContent>
+                      </Select>
+                      <Input type="hidden" id="shop" name="shop" value={selectedStore}/>
+                  </div>
+                  <div className="grid gap-3">
+                    <Label htmlFor="amount">Amount</Label>
+                    <Input type="text" id="amount" name="amount" placeholder="eg: 40"/>
+                  </div>
+                </div>
+                <DialogFooter className="pt-5">
+                  <DialogClose asChild>
+                    <Button type="reset" variant="outline">Cancel</Button>
+                  </DialogClose>
+                  <Button type="submit">Save changes</Button>
+                </DialogFooter>
+            </form>
         </DialogContent>
-      </form>
     </Dialog>
   )
 }

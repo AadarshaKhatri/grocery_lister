@@ -40,7 +40,8 @@ model home{
   admin_id String
   members home_Member[]
   Invitation invitation[]
-  created DateTime @default(now())
+  groceries groceries[]
+  created DateTime @default(now()) 
 }
 
 model invitation{
@@ -73,6 +74,8 @@ model groceries{
   buyer_id String
   status Split_Status @default(NOT_COMPLETED)
   splits splits[]
+  house home? @relation(fields: [house_id],references: [id])
+  house_id String?
   created_At DateTime @default(now())
 }
 

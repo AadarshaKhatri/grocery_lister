@@ -1,7 +1,6 @@
 "use client"
 
 import { getUserRole } from "@/app/(not_authenticated)/session"
-import { Button } from "@/components/ui/button"
 import {
   Table,
   TableBody,
@@ -11,29 +10,31 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import { Edit, Trash2 } from "lucide-react"
+import { Groceries } from "@/lib/types"
+import axios from "axios"
 import { useEffect, useState } from "react"
+import UpdateGrocery from "./UpdateGrocery"
+import DeleteGrocery from "./DeleteGrocery"
 
-const table_items = [
-  { id: 1, shoop_name: "Nepal",created:"1/1/2025", bought_by: "User 1", amount: 76 },
-  { id: 2, shoop_name: "Kathmandu",created:"1", bought_by: "User 4", amount: 35 },
-  { id: 3, shoop_name: "Bhaktapur",created:"1", bought_by: "User 10", amount: 119 },
-  { id: 4, shoop_name: "Lalitpur",created:"1", bought_by: "User 2", amount: 54 },
-  { id: 5, shoop_name: "Pokhara",created:"1", bought_by: "User 7", amount: 88 },
-  { id: 6, shoop_name: "Butwal",created:"1", bought_by: "User 3", amount: 47 },
-  { id: 7, shoop_name: "Chitwan",created:"1", bought_by: "User 8", amount: 132 },
-  { id: 8, shoop_name: "Biratnagar",created:"1", bought_by: "User 5", amount: 64 },
-  { id: 9, shoop_name: "Dharan",created:"1", bought_by: "User 9", amount: 103 },
-  { id: 10, shoop_name: "Janakpur", created:"1",bought_by: "User 6", amount: 72 },
-  { id: 11, shoop_name: "Hetauda",created:"1", bought_by: "User 11", amount: 95 },
-  { id: 12, shoop_name: "Itahari",created:"1", bought_by: "User 12", amount: 81 },
-  { id: 13, shoop_name: "Dhangadhi",created:"1", bought_by: "User 13", amount: 109 },
-]
+
 
 const GroceryTable = () => {
 
   const [role,setRole] = useState<string|null>("")
   const [loading,setLoading] = useState<boolean>(true)
+  const [table_data,setTableData] = useState<Groceries [] | null>()
+
+  useEffect(()=>{
+    async function fetch_data(){
+      const request = (await ((axios.get("api/getTableData")))).data
+      if (!request){
+        setTableData(null)
+        return
+      }
+      setTableData(request)
+    }
+    fetch_data()
+  },[])
 
   useEffect(()=>{
     async function fetchRole() {
@@ -47,7 +48,6 @@ const GroceryTable = () => {
       setLoading(false)
     }
      fetchRole()
-    console.log(role)
   },[loading,role])
 
 
@@ -81,7 +81,11 @@ const GroceryTable = () => {
 
         :
         <Table className="w-full flex-col justify-center items-center table-auto border-separate border-spacing-y-2">
-          <TableCaption className="py-5">Groceries from DATE</TableCaption>
+          <TableCaption className="py-5">Groceries Starting From: { table_data && new Date(table_data[0].created_At).toLocaleDateString("en-US", {
+                            day: "numeric",
+                            month: "short",
+                            year: "numeric",
+                          })}</TableCaption>
 
           {/* Table Header */}
           <TableHeader className="bg-primary/5 rounded-2xl">
@@ -101,22 +105,24 @@ const GroceryTable = () => {
 
           {/* Table Body */}
           <TableBody className="">
-            {table_items.map((item) => (
+      
+            {table_data && table_data !== null &&
+              table_data.map((item,index) => (
               
               <TableRow  key={item.id}>
-                <TableCell className=" hidden md:flex font-medium py-7 text-right">{item.id}</TableCell>
-                  <TableCell className="text-center pl-8 ">
-                  <div className="w-5 h-5 md:w-8 md:h-8 bg-red-500 rounded-full">
-
-                  </div>
+                <TableCell className=" hidden md:flex font-medium py-7 text-right">{index+1}</TableCell>
+                  <TableCell className="text-left">
+                    {item.bought_by?.name}
                 </TableCell>
-                <TableCell>{item.shoop_name}</TableCell>
-                  <TableCell className=" hidden md:flex font-medium py-2">{item.created}</TableCell>
-                <TableCell >${item.amount}</TableCell>
+                <TableCell>{item.shop_name}</TableCell>
+                  <TableCell className=" hidden md:flex font-medium py-2">{item.created_At
+                   ? 
+                   new Date(item.created_At).toLocaleDateString() :"Unknown"}</TableCell>
+                <TableCell >${item.price}</TableCell>
                 {
                   role == "ADMIN" ? <TableCell className="flex space-x-2">
-                    <Button variant={"ghost"}><Edit/></Button>
-                    <Button variant={"destructive"}><Trash2/></Button>
+                    <UpdateGrocery/>
+                    <DeleteGrocery grocery_id={item.id}/>
                     </TableCell> : null
                 }
               </TableRow>
