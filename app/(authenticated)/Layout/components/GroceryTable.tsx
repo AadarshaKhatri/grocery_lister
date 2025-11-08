@@ -80,58 +80,62 @@ const GroceryTable = () => {
         </div>
 
         :
-        <Table className="w-full flex-col justify-center items-center table-auto border-separate border-spacing-y-2">
-          <TableCaption className="py-5">Groceries Starting From: { table_data && new Date(table_data[0].created_At).toLocaleDateString("en-US", {
-                            day: "numeric",
-                            month: "short",
-                            year: "numeric",
-                          })}</TableCaption>
+     <Table className="w-full flex-col justify-center items-center table-auto border-separate border-spacing-y-2">
+        {table_data && table_data.length > 0 ? (
+          <>
+            <TableCaption className="py-5">
+              Groceries Starting From:{" "}
+              {new Date(table_data[0].created_At).toLocaleDateString("en-US", {
+                day: "numeric",
+                month: "short",
+                year: "numeric",
+              })}
+            </TableCaption>
 
-          {/* Table Header */}
-          <TableHeader className="bg-primary/5 rounded-2xl">
-            <TableRow className="">
-              <TableHead className="hidden md:flex items-center text-right py-10">Grocery ID</TableHead>
-              <TableHead>Bought By</TableHead>
-              <TableHead>Shop Name</TableHead>
-
-              <TableHead className=" hidden md:flex font-medium pt-2">Date</TableHead>
-            
-              <TableHead >Amount</TableHead>
-              {
-                role == "ADMIN" ? <TableHead className="md:w-[150px] md:pl-5">Actions</TableHead> : null
-              }
-          
-            </TableRow>
-          </TableHeader>
-
-          {/* Table Body */}
-          <TableBody className="">
-      
-            {table_data && table_data !== null &&
-              table_data.map((item,index) => (
-              
-              <TableRow  key={item.id}>
-                <TableCell className=" hidden md:flex font-medium py-7 text-right">{index+1}</TableCell>
-                  <TableCell className="text-left">
-                    {item.bought_by?.name}
-                </TableCell>
-                <TableCell>{item.shop_name}</TableCell>
-                  <TableCell className=" hidden md:flex font-medium py-2">{item.created_At
-                   ? 
-                   new Date(item.created_At).toLocaleDateString() :"Unknown"}</TableCell>
-                <TableCell >${item.price}</TableCell>
-                {
-                  role == "ADMIN" ? <TableCell className="flex space-x-2">
-                    <UpdateGrocery grocery_id={item.id}/>
-                    <DeleteGrocery grocery_id={item.id}/>
-                    </TableCell> : null
-                }
+            <TableHeader className="bg-primary/5 rounded-2xl">
+              <TableRow>
+                <TableHead className="hidden md:flex items-center text-right py-10">Grocery ID</TableHead>
+                <TableHead>Bought By</TableHead>
+                <TableHead>Shop Name</TableHead>
+                <TableHead className="hidden md:flex font-medium pt-2">Date</TableHead>
+                <TableHead>Amount</TableHead>
+                {role == "ADMIN" && <TableHead className="md:w-[150px] md:pl-5">Actions</TableHead>}
               </TableRow>
-            ))}
+            </TableHeader>
 
-          
-          </TableBody>
+            <TableBody>
+              {table_data.map((item, index) => (
+                <TableRow key={item.id}>
+                  <TableCell className="hidden md:flex font-medium py-7 text-right">{index + 1}</TableCell>
+                  <TableCell>{item.bought_by?.name}</TableCell>
+                  <TableCell>{item.shop_name}</TableCell>
+                  <TableCell className="hidden md:flex font-medium py-2">
+                    {item.created_At ? new Date(item.created_At).toLocaleDateString() : "Unknown"}
+                  </TableCell>
+                  <TableCell>${item.price}</TableCell>
+                  {role == "ADMIN" && (
+                    <TableCell className="flex space-x-2">
+                      <UpdateGrocery grocery_id={item.id} />
+                      <DeleteGrocery grocery_id={item.id} />
+                    </TableCell>
+                  )}
+                </TableRow>
+              ))}
+            </TableBody>
+          </>
+        ) : (
+          // Message outside table
+          <TableRow className="hover:bg-background">
+            <section className="w-full flex justify-center items-center py-20">
+              <h2 className="text-3xl md:text-5xl font-medium text-center text-primary">
+                No Groceries are available!
+              </h2>
+            </section>
+
+          </TableRow>
+        )}
         </Table>
+
       }
     </section>
   )

@@ -67,27 +67,12 @@ const SplitterInfo = () => {
   return (
         <section className="w-full p-2">
           <div className="flex flex-col justify-center items-center gap-7 md:gap-12">
-            {/* Ownere of the house */}
-              {/* <div className="flex flex-wrap flex-col justify-center items-center gap-2">
-                  <p className="text-white text-sm">Main Admin</p>
-                  <div className="flex flex-col items-center text-center ">
-                    <Avatar className="w-20 h-20 rounded-full mb-2">
-                      <AvatarImage
-                        className="rounded-full"
-                        src={ "https://via.placeholder.com/48"}
-                      />
-                      <AvatarFallback>{"Random".slice(0, 2).toUpperCase()}</AvatarFallback>
-                    </Avatar>
-                    <h3 className="font-semibold text-sm md:text-lg truncate">Owner Name</h3>
-                    <p className="text-sm text-gray-600 md:text-md truncate">Role:Owner</p>
-                    <p className="text-sm text-gray-600 md:text-md truncate">owner@gmail.com</p>
-                  </div>
-              </div> */}
+           
             {/* Members of the house */}
               <div className="flex flex-wrap justify-center items-center gap-5 md:gap-10">
               {notInUse_members &&
                   notInUse_members.map((member) => (
-                    <div key={member.id} className="flex flex-col items-center text-center ">
+                    <div key={member.id} className="flex flex-col items-center text-center  ">
                       <p className="text-sm text-white  truncate pb-2">{member.member?.role === "ADMIN" ? "Admin":"Member"}</p>
                       <Avatar className="w-20 h-20 rounded-full mb-2">
                         <div className="w-full h-full bg-primary rounded-full"></div>
@@ -99,6 +84,9 @@ const SplitterInfo = () => {
                       </Avatar>
                       <h3 className="font-semibold text-sm md:text-lg truncate">{member.member?.name}</h3>
                       <p className="text-sm text-white/20 md:text-md truncate">{member.member?.email}</p>
+                      <h3 className="font-semibold text-sm md:text-lg truncate">$30</h3>
+
+                      
                     </div>
                 ))}
               </div>

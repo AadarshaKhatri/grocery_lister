@@ -25,7 +25,7 @@ export default function RootLayout({
       <body
         className={`${geistMono.variable} antialiased h-screen dark`}
       >
-        <Toaster duration={1500} position="top-right"/>
+        <Toaster richColors duration={1500} position="top-right"/>
         {children}
       </body>
     </html>
