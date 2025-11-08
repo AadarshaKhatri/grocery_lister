@@ -142,15 +142,16 @@ export const getUserHouseID = cache(async()=>{
     return null
   }
   try{
-
     const house = await prisma.home.findFirst({
       where:{
         OR:[
           {admin_id:String(session.id)},
-          {members:{some:{id:String(session.id)}}}
+          {members:{some:{member_id:String(session.id)}}}
         ]
       }
     })
+
+
     return house?.id
   }catch(error){
     console.log(error)

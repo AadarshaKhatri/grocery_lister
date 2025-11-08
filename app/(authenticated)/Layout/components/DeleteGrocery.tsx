@@ -1,5 +1,4 @@
 "use client"
-
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Trash2 } from "lucide-react"
@@ -28,10 +27,10 @@ const handleDelete = async () => {
   try {
     const result = await deleteGrocery(grocery_id)
     
-    if (result && result.success === true) {
-      toast.success(result.message || "Grocery deleted successfully!")
-    } else {
+    if (result && result.success === false) {
       toast.error(result && result.error || "Failed to delete grocery")
+    } else {
+      toast.success(result.message || "Grocery deleted successfully!")
     }
   } catch (error) {
     console.error(error)
@@ -44,7 +43,7 @@ const handleDelete = async () => {
     <Dialog>
       <DialogTrigger asChild>
         <Button variant="destructive" disabled={loading}>
-          <Trash2 />
+          <Trash2 className="text-red-700 hover:text-red-900" />
         </Button>
       </DialogTrigger>
 

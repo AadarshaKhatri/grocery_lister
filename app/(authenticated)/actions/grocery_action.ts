@@ -136,35 +136,31 @@ export async function updateGrocery(prevState:ActionState,formdata:FormData):Pro
   
 } 
 
-export async function deleteGrocery(id:string){
-  try{
-    if (!id){
-      return{
-        success:false,
-        error:"ID not found!",
-        message:null
-      }
+
+export async function deleteGrocery(id: string) {
+  try {
+    if (!id) {
+      return { success: false, error: "ID not found", message: null }
     }
 
     await prisma.groceries.delete({
-      where:{
-        id:id
-      }
+      where: { id }
     })
 
-    revalidatePath("/dashboard","layout")
-    return{
-      success:true,
-      error:null,
-      message:"Grocery Deleted Successfully"
+    revalidatePath("/dashboard", "layout")
+
+    return {
+      success: true,
+      error: null,
+      message: "Grocery deleted successfully!"
     }
 
-  }catch(error){
+  } catch (error) {
     console.log(error)
-    return{
-      success:false,
-      error:"Failed to delete the grocery!",
-      message:null
+    return {
+      success: false,
+      error: "Failed to delete the grocery!",
+      message: null
     }
   }
 }

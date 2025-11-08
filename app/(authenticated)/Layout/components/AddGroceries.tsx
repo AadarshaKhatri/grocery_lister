@@ -36,7 +36,6 @@ const AddGroceries = () => {
   useEffect(()=>{
     async function fetch_house_id(){
       const id = await getUserHouseID()
-      console.log("This is the id",id)
       if(!id){
         setHouseId("")
         return

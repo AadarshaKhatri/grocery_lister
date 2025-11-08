@@ -52,7 +52,7 @@ const GroceryTable = () => {
 
 
   return (
-    <section className="w-full overflow-x-auto p-0  md:p-20">
+    <section className="w-full overflow-x-auto p-0 pb-20 md:p-10">
       {
         loading == true ? 
        <div className="min-w-full flex-col justify-center items-center table-auto border-separate border-spacing-y-2 animate-pulse">
@@ -93,7 +93,7 @@ const GroceryTable = () => {
               <TableHead className="hidden md:flex items-center text-right py-10">Grocery ID</TableHead>
               <TableHead>Bought By</TableHead>
               <TableHead>Shop Name</TableHead>
-              
+
               <TableHead className=" hidden md:flex font-medium pt-2">Date</TableHead>
             
               <TableHead >Amount</TableHead>
@@ -122,7 +122,7 @@ const GroceryTable = () => {
                 <TableCell >${item.price}</TableCell>
                 {
                   role == "ADMIN" ? <TableCell className="flex space-x-2">
-                    <UpdateGrocery/>
+                    <UpdateGrocery grocery_id={item.id}/>
                     <DeleteGrocery grocery_id={item.id}/>
                     </TableCell> : null
                 }
