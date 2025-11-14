@@ -116,3 +116,20 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   -ms-overflow-style: none; 
   scrollbar-width: none; 
 }
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  #receipt, #receipt * {
+    visibility: visible !important;
+  }
+
+  #receipt {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+}

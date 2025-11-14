@@ -11,8 +11,8 @@ import HeaderSec from "../Layout/components/HeaderSec"
 import HouseInfo from "../Layout/components/HouseInfo"
 import AddGroceries from "../Layout/components/AddGroceries"
 import Loader from "../Layout/components/Loader"
-import { Button } from "@/components/ui/button"
-
+import { Button } from "@/components/ui/button";
+import RecieptSection from "../Layout/components/RecieptSection"
 
 const Dashboard = () => {
 
@@ -59,7 +59,12 @@ const Dashboard = () => {
             <div className="w-full">
               <HouseInfo/>
               </div>
+            
+            <div className="w-full">
+             
+              <RecieptSection/>
 
+            </div>
             <div className="pb-10 flex flex-col md:flex-row md:justify-between md:items-center gap-4">
               {/* Title */}
               <div className="w-full hidden md:w-auto md:flex justify-center md:justify-start">
