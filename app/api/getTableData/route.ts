@@ -30,6 +30,8 @@ export async function GET(){
     },
     include:{
       bought_by:true,
+    },orderBy:{
+      created_At:"asc"
     }
   })
   return NextResponse.json(data)

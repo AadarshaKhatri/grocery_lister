@@ -76,19 +76,32 @@ export async function createGrocery(prevState:ActionState,formdata:FormData): Pr
 
 
 export async function updateGrocery(prevState:ActionState,formdata:FormData):Promise<ActionState>{
-
+  console.log("Form Data for Update Grocery:",formdata)
   try{
-    const name = formdata.get("name") as string
-    const month = formdata.get("month") as string
-    const price = formdata.get("price") as string
-    const groceries_id = formdata.get("id") as string
-
+    const name = formdata.get("shop") as string
+    const price = formdata.get("amount") as string
+    const groceries_id = formdata.get("groceries_id") as string
     const user = await getUserRole()
+    const bought_by = formdata.get("bought_by") as string
 
-    if(!name|| !month || !user || !price || !groceries_id){
+    if(!name || !user || !price || !groceries_id || !bought_by){
       return {
         success:false,
         error:"No data Found!",
+        message:null
+      }
+    }
+
+    const found_user = await prisma.user_model.findUnique({
+      where:{
+        name:bought_by,
+      }
+    })
+
+    if (!user){
+      return{ 
+        success:false,
+        error:"User not found!",
         message:null
       }
     }
@@ -105,9 +118,12 @@ export async function updateGrocery(prevState:ActionState,formdata:FormData):Pro
         },
         data:{
           shop_name:name,
-          month:month,
           price:Number(price),
-
+          bought_by:{
+            connect:{
+              id:String(found_user?.id)
+            }
+          }
 
         }
       })
@@ -120,11 +136,11 @@ export async function updateGrocery(prevState:ActionState,formdata:FormData):Pro
     }
 
     //Finally after check
-    return{
-      success:true,
-      error:"Failed to get an error",
-      message:null,
-    }
+    // return{
+    //   success:true,
+    //   error:"Failed to get an error",
+    //   message:null,
+    // }
   }catch(error){
     console.log(error)
     return{
@@ -133,6 +149,8 @@ export async function updateGrocery(prevState:ActionState,formdata:FormData):Pro
       error:"Failed to Update the Grocery"
     }
   }
+  revalidatePath("/dashboard","layout")
+  redirect("/dashboard")
   
 } 
 

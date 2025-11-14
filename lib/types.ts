@@ -1,11 +1,11 @@
 export type ActionState = {
   message:string | string[] | null | undefined;
   error:string | null | undefined | string[] 
-  success:boolean;
+  success:boolean | undefined;
 }
 
 export const InitalActionState : ActionState = {
-  success:false,
+  success:undefined,
   message:null,
   error:null,
 }

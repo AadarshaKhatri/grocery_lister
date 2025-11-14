@@ -45,10 +45,12 @@ const AddGroceries = () => {
     fetch_house_id()
   })
   useEffect(()=>{
+    if (state.success ===undefined || state.success === null) return
+
     if (state.success === false){
       toast.error(state.error)
     }
-    if (state.success !== false) {
+    else if (state.success === true) {
       toast.success("Grocery Created! Updating Table.... ")
     }
   },[state])
