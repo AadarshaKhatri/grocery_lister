@@ -27,6 +27,8 @@ const handleDelete = async () => {
   try {
     const result = await deleteGrocery(grocery_id)
     
+    // if (result && result.success === undefined) return
+
     if (result && result.success === false) {
       toast.error(result && result.error || "Failed to delete grocery")
     } else {
@@ -34,7 +36,6 @@ const handleDelete = async () => {
     }
   } catch (error) {
     console.error(error)
-    toast.error("Something went wrong")
   } finally {
     setLoading(false)
   }

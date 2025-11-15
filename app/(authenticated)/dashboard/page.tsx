@@ -68,7 +68,7 @@ const Dashboard = () => {
             <div className="pb-10 flex flex-col md:flex-row md:justify-between md:items-center gap-4">
               {/* Title */}
               <div className="w-full hidden md:w-auto md:flex justify-center md:justify-start">
-                <h4>Groceries Table</h4>
+                <h4></h4>
               </div>
 
               {/* Buttons */}

@@ -7,9 +7,9 @@ const RecieptSection = () => {
   const [display,setDisplay] = useState(false)
   return (
     <section className="w-full px-0 md:px-10 py-10">
-      <Button onClick={()=>{
-              setDisplay(!display)
-            }} variant={"link"}>{display ? "Hide Receipt":"Show Receipt"}</Button> 
+        <Button onClick={()=>{
+                      setDisplay(!display)
+            }} variant={"link"}>{display ? "Hide Latest Receipt":"Show Latest Receipt"}</Button>
             {
               display === true ?
               (
