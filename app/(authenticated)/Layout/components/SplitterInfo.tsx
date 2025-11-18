@@ -84,7 +84,6 @@ const SplitterInfo = () => {
                       </Avatar>
                       <h3 className="font-semibold text-sm md:text-lg truncate">{member.member?.name}</h3>
                       <p className="text-sm text-white/20 md:text-md truncate">{member.member?.email}</p>
-                      <h3 className="font-semibold text-sm md:text-lg truncate">$30</h3>
 
                       
                     </div>

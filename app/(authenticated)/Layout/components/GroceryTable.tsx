@@ -126,12 +126,13 @@ const GroceryTable = () => {
         ) : (
           // Message outside table
           <TableRow className="hover:bg-background">
+            <TableCell>
             <section className="w-full flex justify-center items-center py-20">
               <h2 className="text-3xl md:text-5xl font-medium text-center text-primary">
                 No Groceries are available!
               </h2>
             </section>
-
+          </TableCell>
           </TableRow>
         )}
         </Table>

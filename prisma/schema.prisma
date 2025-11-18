@@ -27,8 +27,11 @@ model user_model {
   member home_Member[]
   buyer groceries[]
   splits splits[]
+  receipt receipt_members[]
   InvitationSent invitation[] @relation("Admin")
   InvitationReceived invitation[] @relation("Members")
+  Payment_Flow_From payment_flows[] @relation("From")
+  Payment_Flow_To payment_flows[] @relation("To")
   createdAt     DateTime        @default(now())
   updatedAt     DateTime        @updatedAt
 }
@@ -69,7 +72,7 @@ model groceries{
   id String @id @unique @default(uuid())
   shop_name String 
   month String?
-  price Int
+  price Float
   bought_by user_model @relation(fields: [buyer_id],references: [id])
   buyer_id String
   status Split_Status @default(NOT_COMPLETED)
@@ -86,10 +89,45 @@ model splits{
   user_id String
   groc groceries @relation(fields: [groc_id],references: [id])
   groc_id String
-  share_amount Int
-  paid_amount Int
+  share_amount Float
+  paid_amount Float
   created_at DateTime @default(now())
 
+}
+
+
+model receipt {
+  id String @id @unique @default(uuid())
+  total_amount Float
+  split_amount Float
+  receipt_members receipt_members[]
+  payment_flows payment_flows[]
+  created_at DateTime @default(now())
+}
+
+
+model receipt_members{
+  id String @id @unique @default(uuid())
+  receipt receipt @relation(fields: [receipt_id],references: [id])
+  receipt_id String
+  user user_model @relation(fields: [user_id],references: [id])
+  user_id String
+  amount_spent Float
+  shared_owned Float
+  net_balance Float
+  createdAt DateTime @default(now())
+}
+
+model payment_flows {
+  id String @id @unique @default(uuid())
+  receipt receipt @relation(fields: [receipt_id],references: [id])
+  receipt_id String
+  from_user user_model @relation(name:"From",fields: [from_user_id],references: [id])
+  from_user_id String
+  to_user user_model @relation(name: "To",fields: [to_user_id],references: [id])
+  to_user_id String
+  amount Float
+  createdAt DateTime @default(now())
 }
 
 enum UserRoles {

@@ -11,8 +11,9 @@ import HeaderSec from "../Layout/components/HeaderSec"
 import HouseInfo from "../Layout/components/HouseInfo"
 import AddGroceries from "../Layout/components/AddGroceries"
 import Loader from "../Layout/components/Loader"
-import { Button } from "@/components/ui/button";
+
 import RecieptSection from "../Layout/components/RecieptSection"
+import SplitGroceries from "../Layout/components/SplitGroceries"
 
 const Dashboard = () => {
 
@@ -74,7 +75,7 @@ const Dashboard = () => {
               {/* Buttons */}
               <div className="w-full md:w-auto flex justify-center md:justify-end items-center gap-4 md:gap-4">
                 <AddGroceries />
-                <Button variant="outline" size={"lg"}>Split Groceries</Button>
+                <SplitGroceries/>
               </div>
             </div>
 

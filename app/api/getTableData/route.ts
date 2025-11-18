@@ -21,12 +21,15 @@ export async function GET(){
           { admin_id: String(userID) }, 
           { members: { some: { member_id: String(userID) } } },
         ],
+
       },
     })
 
   const data = await prisma.groceries.findMany({
     where:{
-      house_id:house?.id
+      house_id:house?.id,
+      status:"NOT_COMPLETED",
+      
     },
     include:{
       bought_by:true,
