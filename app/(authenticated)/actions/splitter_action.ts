@@ -3,6 +3,8 @@
 import { getUserHouseID } from "@/app/(not_authenticated)/session";
 import prisma from "@/lib/prisma";
 import { ActionState } from "@/lib/types";
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 
 export async function createSplitGroceries(
   groceries_id: string,
@@ -134,20 +136,24 @@ export async function createReceipt(
 
     const receipt_object = Object.values(userTotals);
 
-    const total = groceries.reduce((total, groc) => {
+  const total = groceries.reduce((total, groc) => {
       return groc.price + total;
     }, 0);
 
     const payment_flow = Object.values(generatePayments(receipt_object));
 
-    console.log(payment_flow);
     
     await prisma.$transaction(async (tx)=>{
 
       const new_receipt = await tx.receipt.create({
-        data: {
-          total_amount: total,
-          split_amount: Number(total / house_member.length),
+          data: {
+            total_amount: total,
+            split_amount: Number(total / house_member.length),
+            house:{
+              connect:{
+                id:String(house_id),
+              }
+            }
         },
       })
 
@@ -207,11 +213,7 @@ export async function createReceipt(
       });
     })
 
-    return {
-      success: true,
-      message: "Sucess",
-      error: null,
-    };
+
   } catch (error) {
     console.log(error);
     return {
@@ -220,6 +222,8 @@ export async function createReceipt(
       error: "Failed to createReceipt",
     };
   }
+  revalidatePath("/dashboard","layout")
+  redirect("/dashboard")
 }
 
 function generatePayments(
@@ -268,3 +272,4 @@ function generatePayments(
 
   return payments;
 }
+

@@ -43,6 +43,7 @@ model home{
   admin_id String
   members home_Member[]
   Invitation invitation[]
+  receipts receipt[]
   groceries groceries[]
   created DateTime @default(now()) 
 }
@@ -98,6 +99,8 @@ model splits{
 
 model receipt {
   id String @id @unique @default(uuid())
+  house home @relation(fields: [house_id],references: [id])
+  house_id String
   total_amount Float
   split_amount Float
   receipt_members receipt_members[]

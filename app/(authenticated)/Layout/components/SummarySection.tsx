@@ -1,39 +1,94 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { useEffect, useState } from "react";
+import { Receipt, Receipt_members } from "@/lib/types";
+import axios from "axios";
+import { Users, DollarSign, PieChart, Star } from "lucide-react";
+
 
 const SummarySection = () => {
-  const members = [
-    { name: "John", spent: 120, receives: 40, action: "No Action" },
-    { name: "Amy", spent: 90, receives: 70, action: "Pays" },
-    { name: "Mark", spent: 190, receives: -90, action: "Receives" },
-  ];
+
+  const [receipt,setReceipt] = useState<Receipt | null>()
+
+
+   useEffect(()=>{
+
+    async function fetch_request(){
+       const requests = await (await axios.get("/api/getLatestReceipt")).data
+       console.log("Invitation Data",requests)
+       if (requests.length === 0) {
+        setReceipt(null)
+        return
+      }
+       setReceipt(requests)
+      
+    }
+    fetch_request()
+
+  },[]) 
+    const topSpender = receipt?.receipt_members.reduce<Receipt_members | null>((max, member) => {
+      if (!max) return member
+      return member.amount_spent > (max?.amount_spent ?? 0) ? member : max;
+    }, null);
 
   return (
-    <section className="w-full flex flex-col md:flex-row gap-6 md:gap-10">
+    <section className="w-full flex flex-col md:flex-row gap-6 md:gap-10 pt-5">
+
       {/* Share Summary */}
-      <Card className="flex-1 shadow-sm border-0">
-        <CardHeader>
-          <CardTitle className="text-xs font-semibold text-secondary">Summary</CardTitle>
-        </CardHeader>
-        <CardContent className="grid grid-cols-2 md:grid-cols-2 gap-10 text-center">
-          <div className="flex flex-col gap-1">
-            <p className="text-xs md:text-sm text-muted-foreground">Total Spent</p>
-            <p className="font-bold text-lg">$400</p>
-          </div>
-          <div className="flex flex-col gap-1">
-            <p className="text-xs md:text-sm text-muted-foreground">Members</p>
-            <p className="font-bold text-lg">4</p>
-          </div>
-          <div className="flex flex-col gap-1">
-            <p className="text-xs md:text-sm text-muted-foreground">Split Each</p>
-            <p className="font-bold text-lg">$100</p>
-          </div>
-          <div className="flex flex-col gap-1">
-            <p className="text-xs md:text-sm text-muted-foreground">Top Spender</p>
-            <p className="font-bold text-lg">John ($120)</p>
-          </div>
-        </CardContent>
-      </Card>
+      <Card className="shadow-sm border-0">
+          <CardHeader>
+            <CardTitle className="text-xs font-semibold text-secondary uppercase tracking-wide">
+              Receipt Summary
+            </CardTitle>
+          </CardHeader>
+
+          <CardContent className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-2 gap-6 md:gap-10">
+            {/* Total Spent */}
+            <div className="flex flex-row items-center gap-3">
+              <div className="p-3 rounded-full bg-primary/10 flex-shrink-0">
+                <DollarSign className="h-6 w-6 text-primary" />
+              </div>
+              <div className="flex flex-col">
+                <p className="text-xs md:text-sm text-muted-foreground">Total Spent</p>
+                <p className="font-bold text-xl">${receipt?.total_amount}</p>
+              </div>
+            </div>
+
+            {/* Members */}
+            <div className="flex flex-row items-center gap-3">
+              <div className="p-3 rounded-full bg-primary/10 flex-shrink-0">
+                <Users className="h-6 w-6 text-primary" />
+              </div>
+              <div className="flex flex-col">
+                <p className="text-xs md:text-sm text-muted-foreground">Members</p>
+                <p className="font-bold text-xl">{receipt?.receipt_members.length}</p>
+              </div>
+            </div>
+
+            {/* Split Each */}
+            <div className="flex flex-row items-center gap-3">
+              <div className="p-3 rounded-full bg-primary/10 flex-shrink-0">
+                <PieChart className="h-6 w-6 text-primary" />
+              </div>
+              <div className="flex flex-col">
+                <p className="text-xs md:text-sm text-muted-foreground">Split Each</p>
+                <p className="font-bold text-xl">${receipt?.split_amount}</p>
+              </div>
+            </div>
+
+            {/* Top Spender */}
+            <div className="flex flex-row items-center gap-3">
+              <div className="p-3 rounded-full bg-primary/10 flex-shrink-0">
+                <Star className="h-6 w-6 text-primary" />
+              </div>
+              <div className="flex flex-col">
+                <p className="text-xs md:text-sm text-muted-foreground">Top Spender</p>
+                <p className="font-bold text-xl">
+                  {topSpender ? `${topSpender.user.name} ($${topSpender.amount_spent})` : "-"}
+                </p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
 
       {/* Member Balances Table */}
       <Card className="flex-1 shadow-sm border-0 overflow-x-auto">
@@ -51,17 +106,15 @@ const SummarySection = () => {
               </tr>
             </thead>
             <tbody>
-              {members.map((m, i) => (
+              {receipt?.receipt_members.map((member, i) => (
                 <tr key={i} className=" hover:bg-muted/20 transition">
-                  <td className="p-3 flex items-center gap-2 font-medium">
-                    <Avatar className="w-6 h-6">
-                      <AvatarFallback>{m.name[0]}</AvatarFallback>
-                    </Avatar>
-                    {m.name}
+                  <td className="p-3 font-medium">
+                  
+                    {member.user?.name}
                   </td>
-                  <td className="p-3 font-medium">${m.spent}</td>
-                  <td className="p-3 font-medium">${m.receives}</td>
-                  <td className={`p-3 font-semibold ${m.action === 'Pays' ? 'text-red-500' : m.action === 'Receives' ? 'text-green-500' : 'text-muted-foreground'}`}>{m.action}</td>
+                  <td className="p-3 font-medium">${member.amount_spent}</td>
+                  <td className="p-3 font-medium">${member.net_balance}</td>
+                  <td className={`p-3 font-semibold ${member.net_balance < 0 ? 'text-red-500' : 'text-green-500' }`}>{member.net_balance > 0 ? "Receives $" : "Owes $"}</td>
                 </tr>
               ))}
             </tbody>
