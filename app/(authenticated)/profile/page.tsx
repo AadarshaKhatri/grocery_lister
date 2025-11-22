@@ -1,3 +1,4 @@
+import ProfileSection from "../Layout/components/ProfileSection"
 import LayoutWrapper from "../Layout/LayoutWrapper"
 
 
@@ -5,7 +6,7 @@ import LayoutWrapper from "../Layout/LayoutWrapper"
 const Profile = () => {
   return (
     <LayoutWrapper>
-      <p>Profile</p>
+      <ProfileSection/>
     </LayoutWrapper>
   )
 }
