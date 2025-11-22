@@ -4,6 +4,7 @@ import { Tabs } from "@radix-ui/react-tabs"
 import LayoutWrapper from "../Layout/LayoutWrapper"
 import { TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import ListGroceries from "../Layout/components/ListGroceries"
+import ListReceitps from "../Layout/components/ListReceitps"
 
 const History = () => {
   return (
@@ -25,7 +26,7 @@ const History = () => {
     
                   {/* join tab content */}
                   <TabsContent value="receipts" className="w-full pt-5">
-                    <p>Shows the list of the groceries</p>
+                    <ListReceitps/>
                   </TabsContent>
                 </Tabs>
 

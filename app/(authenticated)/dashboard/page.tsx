@@ -3,9 +3,8 @@
 import GroceryTable from "../Layout/components/GroceryTable"
 import LayoutWrapper from "../Layout/LayoutWrapper"
 import { useEffect, useState } from "react"
-import {  getUser } from "@/app/(not_authenticated)/session"
+import {   getUserRole } from "@/app/(not_authenticated)/session"
 import HouseSearch from "../Layout/components/HouseSearch"
-import { user_model } from "@/app/generated/prisma"
 import { toast } from "sonner"
 import HeaderSec from "../Layout/components/HeaderSec"
 import HouseInfo from "../Layout/components/HouseInfo"
@@ -17,20 +16,19 @@ import SplitGroceries from "../Layout/components/SplitGroceries"
 
 const Dashboard = () => {
 
-  const [user, setUser] = useState<user_model | null>(null)
+  const [user, setUser] = useState<boolean | null>(null)
   const [loading,setLoading] = useState<boolean>(true)
 
   useEffect(()=>{
     async function fetch_user_information() {
-      const user = await getUser()
-      if(user === null){
+      const user = await getUserRole()
+      if(!user){
         setUser(null)
         toast.error("Failed to get User Information!")
       
       }
-      if(user){
-        setUser(user)
-      }
+      
+      setUser(user?.in_house ?? null)
       setLoading(false)
     }
     fetch_user_information()
@@ -46,7 +44,7 @@ const Dashboard = () => {
   return (
     <LayoutWrapper>
       {
-         !user?.in_house ?
+         !user ?
         (
         <HouseSearch/>
         )

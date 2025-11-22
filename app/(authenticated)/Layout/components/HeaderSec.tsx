@@ -1,19 +1,20 @@
 "use client"
 
 import { getUser } from "@/app/(not_authenticated)/session"
-import {  home, user_model } from "@/app/generated/prisma"
+import { Home, UserModel } from "@/lib/types"
+
 import axios from "axios"
 import { HouseIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
 
-interface home_Member extends home {
+interface home_Member extends Home {
   house: {
     name: string
   }
 }
 const HeaderSec = () => {
-  const [user, setUser] = useState<user_model | null>(null)
+  const [user, setUser] = useState<UserModel | null>(null)
   const [houses, setHouses] = useState<home_Member| null>(null)
 
   useEffect(() => {
@@ -22,9 +23,8 @@ const HeaderSec = () => {
       if (!user) {
         setUser(null)
         toast.error("Failed to get User Information!")
-      } else {
+      } 
         setUser(user)
-      }
     }
     fetch_user_information()
   }, [])
