@@ -125,6 +125,8 @@ export interface Receipt {
   split_amount: number;
   house:Home;
   receipt_members:Receipt_members[];
+  payment_flows:Payment_flows[];
+  created_at: Date;
 
 
 

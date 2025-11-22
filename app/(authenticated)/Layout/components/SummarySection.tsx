@@ -49,7 +49,7 @@ const SummarySection = () => {
               </div>
               <div className="flex flex-col">
                 <p className="text-xs md:text-sm text-muted-foreground">Total Spent</p>
-                <p className="font-bold text-xl">${receipt?.total_amount}</p>
+                <p className="font-bold text-xl">${receipt?.total_amount.toFixed(2)}</p>
               </div>
             </div>
 
@@ -71,7 +71,7 @@ const SummarySection = () => {
               </div>
               <div className="flex flex-col">
                 <p className="text-xs md:text-sm text-muted-foreground">Split Each</p>
-                <p className="font-bold text-xl">${receipt?.split_amount}</p>
+                <p className="font-bold text-xl">${receipt?.split_amount.toFixed(2)}</p>
               </div>
             </div>
 
@@ -83,7 +83,7 @@ const SummarySection = () => {
               <div className="flex flex-col">
                 <p className="text-xs md:text-sm text-muted-foreground">Top Spender</p>
                 <p className="font-bold text-xl">
-                  {topSpender ? `${topSpender.user.name} ($${topSpender.amount_spent})` : "-"}
+                  {topSpender ? `${topSpender.user.name} ($${topSpender.amount_spent.toFixed(2)})` : "-"}
                 </p>
               </div>
             </div>
@@ -112,8 +112,8 @@ const SummarySection = () => {
                   
                     {member.user?.name}
                   </td>
-                  <td className="p-3 font-medium">${member.amount_spent}</td>
-                  <td className="p-3 font-medium">${member.net_balance}</td>
+                  <td className="p-3 font-medium">${member.amount_spent.toFixed(2)}</td>
+                  <td className="p-3 font-medium">${member.net_balance.toFixed(2)}</td>
                   <td className={`p-3 font-semibold ${member.net_balance < 0 ? 'text-red-500' : 'text-green-500' }`}>{member.net_balance > 0 ? "Receives $" : "Owes $"}</td>
                 </tr>
               ))}

@@ -27,7 +27,13 @@ export async function GET(){
         include:{
           user:true
         }
-        }
+        },
+        payment_flows:{
+          include:{
+            from_user:true,
+            to_user:true
+          }
+        },
       }
     })
     return NextResponse.json(receipt)

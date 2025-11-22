@@ -1,8 +1,7 @@
 @import "tailwindcss";
-
 @plugin "tailwindcss-animate";
 
-
+/* Inline theme variables for Tailwind usage */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -34,7 +33,7 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
   --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
+  --color-popover: var(--popover-foreground);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
   --radius-sm: calc(var(--radius) - 4px);
@@ -43,16 +42,17 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
+/* Light mode default variables */
 :root {
   --radius: 0.625rem;
-  --background: oklch(0.9 0.1 240); /* Light Blue */
-  --foreground: oklch(0.15 0.1 240); /* Dark Blue Text */
+  --background: oklch(0.9 0.1 240);
+  --foreground: oklch(0.15 0.1 240);
   --card: oklch(0.85 0.08 240);
   --card-foreground: oklch(0.2 0.1 240);
   --popover: oklch(0.85 0.08 240);
   --popover-foreground: oklch(0.2 0.1 240);
-  --primary: oklch(0.25 0.2 240); /* Deep Blue */
-  --primary-foreground: oklch(0.95 0.1 240); /* Light Blue Text */
+  --primary: oklch(0.25 0.2 240);
+  --primary-foreground: oklch(0.95 0.1 240);
   --secondary: oklch(0.8 0.08 240);
   --secondary-foreground: oklch(0.25 0.15 240);
   --muted: oklch(0.75 0.06 240);
@@ -64,27 +64,30 @@
   --ring: oklch(0.5 0.12 240);
 }
 
-.dark {
-  --background: oklch(0.0 0.0 0.0); /* Dark Blue */
-  --foreground: oklch(0.95 0.1 240); /* Light Blue Text */
-  --card: oklch(0.0 0.0 0.0);
-  --card-foreground: oklch(0.9 0.1 240);
-  --popover: oklch(0.2 0.08 240);
-  --popover-foreground: oklch(0.9 0.1 240);
-  --primary: oklch(0.8 0.1 240); /* Bright Blue */
-  --primary-foreground: oklch(0.15 0.1 240);
-  --secondary: oklch(0.5 0.08 240);
-  --secondary-foreground: oklch(0.9 0.1 240);
-  --muted: oklch(0.25 0.05 240);
-  --muted-foreground: oklch(0.6 0.08 240);
-  --accent: oklch(0.3 0.08 240);
-  --accent-foreground: oklch(0.9 0.1 240);
-  --border: oklch(0.2 0.05 240);
-  --input: oklch(0.2 0.05 240);
-  --ring: oklch(0.6 0.12 240);
+/* Dark mode via media query */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: oklch(0.0 0.0 0.0);
+    --foreground: oklch(0.95 0.1 240);
+    --card: oklch(0.0 0.0 0.0);
+    --card-foreground: oklch(0.9 0.1 240);
+    --popover: oklch(0.2 0.08 240);
+    --popover-foreground: oklch(0.9 0.1 240);
+    --primary: oklch(0.8 0.1 240);
+    --primary-foreground: oklch(0.15 0.1 240);
+    --secondary: oklch(0.5 0.08 240);
+    --secondary-foreground: oklch(0.9 0.1 240);
+    --muted: oklch(0.25 0.05 240);
+    --muted-foreground: oklch(0.6 0.08 240);
+    --accent: oklch(0.3 0.08 240);
+    --accent-foreground: oklch(0.9 0.1 240);
+    --border: oklch(0.2 0.05 240);
+    --input: oklch(0.2 0.05 240);
+    --ring: oklch(0.6 0.12 240);
+  }
 }
 
-
+/* Tailwind base layers */
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -94,13 +97,14 @@
   }
 }
 
-
+/* Utilities */
 @layer utilities {
   .table-padding {
     @apply px-6 py-4;
   }
 }
 
+/* Date input style */
 input[type="date"]::-webkit-calendar-picker-indicator {
   filter: invert(1);
   cursor: pointer;
@@ -108,15 +112,16 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   color: var(--primary);
 }
 
+/* Hide scrollbar */
 .scrollbar-hide::-webkit-scrollbar {
-  display: none; 
+  display: none;
 }
-
 .scrollbar-hide {
-  -ms-overflow-style: none; 
-  scrollbar-width: none; 
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
+/* Print styles */
 @media print {
   body * {
     visibility: hidden !important;

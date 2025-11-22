@@ -1,19 +1,44 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Separator } from "@/components/ui/separator";
+import { useEffect, useState } from "react";
+import axios from "axios";
+import { HomeMember, Receipt, Receipt_members } from "@/lib/types";
 
-export default function Receipt() {
+export default function Bill() {
+  const [house,setHouse] = useState<HomeMember | null>(null)
+  const [receipt,setReceipt] = useState<Receipt | null>(null)
 
-  const members = [
-    { name: "John", spent: 120, receives: 40, action: "No Action" },
-    { name: "Amy", spent: 90, receives: 70, action: "Pays" },
-    { name: "Mark", spent: 190, receives: -90, action: "Receives" },
-  ];
+  useEffect(()=>{
+    async function fetch_hosue_information(){
+      const request = (await (axios.get("/api/getHouseInformation"))).data
+      if (!request){
+        setHouse(null)
+        return
+      }
+      setHouse(request)
+    }
+    fetch_hosue_information()
+  }, [])
 
-  const payments = [
-    { from: "John", to: "Amy", amount: 40 },
-    { from: "Amy", to: "Mark", amount: 90 },
-  ];
+    useEffect(()=>{
+    async function fetch_latest_receipt(){
+        const request = (await (axios.get("/api/getLatestReceipt"))).data
+        if (!request){
+          setReceipt(null)
+          return
+        }
+        setReceipt(request)
+    }
+    fetch_latest_receipt()
+  }, [])
+
+    const topSpender = receipt?.receipt_members.reduce<Receipt_members | null>((max, member) => {
+        if (!max) return member
+        return member.amount_spent > (max?.amount_spent ?? 0) ? member : max;
+      }, null);
+
+
 
   return (
     <div
@@ -22,9 +47,8 @@ export default function Receipt() {
     >
       {/* Header */}
       <header className="text-center space-y-1 ">
-        <h1 className="text-2xl font-bold tracking-tight">88 MoonLight Avenue</h1>
+        <h1 className="text-2xl font-bold tracking-tight">{house?.house?.name}</h1>
         <p className="text-base text-muted-foreground">Grocery Split Receipt</p>
-        <p className="text-xs text-muted-foreground">Receipt ID: R-2025-0039 | Date: Nov 18, 2025 • 7:42 PM</p>
       </header>
 
       <Separator/>
@@ -36,19 +60,19 @@ export default function Receipt() {
         <CardContent className="grid grid-cols-2 md:grid-cols-4 gap-3 text-center">
           <div>
             <p className="text-xs text-muted-foreground">Total Spent</p>
-            <p className="font-bold">$400</p>
+            <p className="font-bold">${receipt?.total_amount.toFixed(2)}</p>
           </div>
           <div>
             <p className="text-xs text-muted-foreground">Members</p>
-            <p className="font-bold">4</p>
+            <p className="font-bold">{receipt?.receipt_members.length}</p>
           </div>
           <div>
             <p className="text-xs text-muted-foreground">Split Each</p>
-            <p className="font-bold">$100</p>
+            <p className="font-bold">${receipt?.split_amount.toFixed(2)}</p>
           </div>
           <div>
             <p className="text-xs text-muted-foreground">Top Spender</p>
-            <p className="font-bold">John ($120)</p>
+            <p className="font-bold">{topSpender?.user.name} {`(${topSpender?.amount_spent.toFixed(2)})`}</p>
           </div>
         </CardContent>
       </Card>
@@ -69,14 +93,18 @@ export default function Receipt() {
               </tr>
             </thead>
             <tbody>
-              {members.map((m, i) => (
-                <tr key={i} className="border-b hover:bg-muted/30 transition">
-                  <td className="p-4 font-medium">{m.name}</td>
-                  <td className="p-4">${m.spent}</td>
-                  <td className="p-4">${m.receives}</td>
-                  <td className={`p-4 font-semibold ${m.action === 'Pays' ? 'text-red-500' : m.action === 'Receives' ? 'text-green-500' : 'text-muted-foreground'}`}>{m.action}</td>
-                </tr>
-              ))}
+              {receipt && receipt.receipt_members.length > 0 ?
+                receipt?.receipt_members.map((m, i) => (
+                  <tr key={i} className="border-b hover:bg-muted/30 transition">
+                    <td className="p-4 font-medium">{m.user.name}</td>
+                    <td className="p-4">${m.amount_spent.toFixed(2)}</td>
+                    <td className="p-4">${m.net_balance.toFixed(2)}</td>
+                    <td className={`p-3 font-semibold ${m.net_balance < 0 ? 'text-red-500' : 'text-green-500' }`}>{m.net_balance > 0 ? "Receives $" : "Owes $"}</td>
+                  </tr>
+                ))
+                  :
+                  <p>No Memebers Allowed</p>
+              }
             </tbody>
           </table>
         </CardContent>
@@ -89,22 +117,22 @@ export default function Receipt() {
         </CardHeader>
         <CardContent>
           <div className="w-full flex items-center justify-center gap-6 overflow-x-auto">
-            {payments.map((p, i) => (
+            {receipt?.payment_flows.map((p, i) => (
               <div key={i} className="flex items-center gap-2 border p-2 rounded-lg">
                 <div className="flex flex-col items-center gap-1">
                   <Avatar className="w-12 h-12">
                     <AvatarImage src="" />
-                    <AvatarFallback>{p.from[0]}</AvatarFallback>
+                    <AvatarFallback></AvatarFallback>
                   </Avatar>
-                  <p className="text-xs font-medium">{p.from}</p>
+                  <p className="text-xs font-medium">{p.from_user?.name}</p>
                 </div>
-                <p className="text-sm font-semibold">pays ${p.amount} to</p>
+                <p className="text-sm font-semibold">pays ${p.amount.toFixed(2)} to</p>
                 <div className="flex flex-col items-center gap-1">
                   <Avatar className="w-12 h-12">
                     <AvatarImage src="" />
-                    <AvatarFallback>{p.to[0]}</AvatarFallback>
+                    <AvatarFallback></AvatarFallback>
                   </Avatar>
-                  <p className="text-xs font-medium">{p.to}</p>
+                  <p className="text-xs font-medium">{p.to_user?.name}</p>
                 </div>
               </div>
             ))}
@@ -113,7 +141,11 @@ export default function Receipt() {
       </Card>
 
       <footer className="text-center text-xs text-muted-foreground pt-2">
-        Generated by Grocery Splitter • Nov 18, 2025
+        Generated by Grocery Splitter • {receipt && new Date(receipt.created_at).toLocaleDateString("en-US",{
+            day:"numeric",
+            month:"short",
+            year:"numeric"
+          })}
       </footer>
     </div>
   );

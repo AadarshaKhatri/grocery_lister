@@ -55,11 +55,11 @@ const AddGroceries = () => {
     }
   },[state])
   return (
-  <Dialog>
+  <Dialog >
         <DialogTrigger asChild>
           <Button variant="default">Add Groceries</Button>
         </DialogTrigger>
-        <DialogContent className="sm:max-w-[425px]">
+        <DialogContent className="sm:max-w-[425px] bg-blend-color-burn">
           <DialogHeader>
             <DialogTitle>Bought Something? Create the entry over here</DialogTitle>
             <DialogDescription>
