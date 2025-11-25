@@ -7,7 +7,10 @@ import {
   FileText, 
   ShoppingCart, 
   SplitSquareHorizontal, 
-  DollarSign
+  DollarSign,
+  Store,
+  Carrot,
+  ChartNoAxesColumnIncreasing
 } from "lucide-react";
 
 // STATIC USER DATA
@@ -18,7 +21,7 @@ const user = {
   in_house: true,
   pfp: null,
   createdAt: "2025-01-01T00:00:00.000Z",
-  Home: ["Alpha House", "Beta House"], // better data
+  Home: ["88 MoonLight Avenue", "Beta House"], // better data
   member: ["Alpha House"],
   receipt: [],
   buyer: [],
@@ -74,20 +77,6 @@ export default function ProfileDashboard() {
                 <span>Status: {user.in_house ? "In House" : "Not In House"}</span>
               </div>
 
-              <div className="flex flex-col gap-1">
-                <p className="text-muted-foreground text-xs">Primary Home</p>
-                <p>{user.member[0] || "—"}</p>
-              </div>
-
-              <div className="flex flex-col gap-1">
-                <p className="text-muted-foreground text-xs">Total Spent</p>
-                <p className="font-semibold">${user.totalSpent}</p>
-              </div>
-
-              <div className="flex flex-col gap-1">
-                <p className="text-muted-foreground text-xs">Avg Monthly Spend</p>
-                <p className="font-semibold">${user.avgMonthly}</p>
-              </div>
 
             </div>
           </div>
@@ -102,7 +91,7 @@ export default function ProfileDashboard() {
             {/* Total Spent */}
             <div className="p-5 rounded-xl border flex flex-col gap-2">
               <div className="flex flex-row justify-between items-center">
-                <p className="text-sm text-muted-foreground">Total Spent</p>
+                <p className="text-sm text-muted-foreground">Total Spent <span className="text-xs">(This Month)</span></p>
                 <DollarSign className="w-4 h-4 text-muted-foreground" />
               </div>
               <p className="text-3xl font-semibold">${user.totalSpent}</p>
@@ -120,103 +109,88 @@ export default function ProfileDashboard() {
             {/* Primary Home */}
             <div className="p-5 rounded-xl border flex flex-col gap-2">
               <div className="flex flex-row justify-between items-center">
-                <p className="text-sm text-muted-foreground">Primary Home</p>
-                <Home className="w-4 h-4 text-muted-foreground" />
-              </div>
-              <p className="text-xl font-semibold">{user.member[0] || "—"}</p>
-            </div>
-
-          </div>
-
-
-          {/* ACCOUNT OVERVIEW */}
-        <div className="p-6 rounded-xl bg-transparent">
-          <h2 className="text-lg font-semibold mb-4">Account Overview</h2>
-
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-
-            {/* Total Spent */}
-            <div className="p-4 rounded-xl border flex flex-col gap-2">
-              <div className="flex items-center justify-between">
-                <p className="text-sm text-muted-foreground">Total Spent</p>
-                <DollarSign className="w-4 h-4 text-muted-foreground" />
-              </div>
-              <p className="text-2xl font-semibold">${user.totalSpent}</p>
-              {/* Static progress bar for this month */}
-              <div className="w-full h-2 bg-gray-200 rounded-full mt-2">
-                <div className="h-2 bg-green-500 rounded-full" style={{ width: "60%" }}></div>
-              </div>
-              <p className="text-xs text-muted-foreground mt-1">60% of monthly budget</p>
-            </div>
-
-            {/* Avg Monthly Spend */}
-            <div className="p-4 rounded-xl border flex flex-col gap-2">
-              <div className="flex items-center justify-between">
-                <p className="text-sm text-muted-foreground">Avg Monthly</p>
-                <Calendar className="w-4 h-4 text-muted-foreground" />
-              </div>
-              <p className="text-2xl font-semibold">${user.avgMonthly}</p>
-              {/* Static sparkline bar chart */}
-              <svg width="100%" height="40">
-                <rect x="0" y="20" width="10" height="20" fill="#4ade80" />
-                <rect x="15" y="10" width="10" height="30" fill="#4ade80" />
-                <rect x="30" y="5" width="10" height="35" fill="#4ade80" />
-                <rect x="45" y="15" width="10" height="25" fill="#4ade80" />
-                <rect x="60" y="10" width="10" height="30" fill="#4ade80" />
-                <rect x="75" y="0" width="10" height="40" fill="#4ade80" />
-              </svg>
-            </div>
-
-            {/* Groceries Bought */}
-            <div className="p-4 rounded-xl border flex flex-col gap-2">
-              <div className="flex items-center justify-between">
-                <p className="text-sm text-muted-foreground">Groceries Bought</p>
+                <p className="text-sm text-muted-foreground">Total Groceries Done</p>
                 <ShoppingCart className="w-4 h-4 text-muted-foreground" />
               </div>
-              <p className="text-2xl font-semibold">{user.buyer.length}</p>
-              {/* Static pie chart */}
-              <svg viewBox="0 0 36 36" className="w-16 h-16 mt-2">
-                <path
-                  d="M18 2a16 16 0 1 1-0.001 0"
-                  fill="none"
-                  stroke="#d1d5db"
-                  strokeWidth="4"
-                />
-                <path
-                  d="M18 2a16 16 0 1 1 0 32"
-                  fill="none"
-                  stroke="#4ade80"
-                  strokeWidth="4"
-                  strokeDasharray="70,100"
-                />
-              </svg>
-              <p className="text-xs text-muted-foreground mt-1">70% split completed</p>
-            </div>
-
-            {/* Splits Done */}
-            <div className="p-4 rounded-xl border flex flex-col gap-2">
-              <div className="flex items-center justify-between">
-                <p className="text-sm text-muted-foreground">Splits Done</p>
-                <SplitSquareHorizontal className="w-4 h-4 text-muted-foreground" />
-              </div>
-              <p className="text-2xl font-semibold">{user.splits.length}</p>
-              <div className="w-full h-2 bg-gray-200 rounded-full mt-2">
-                <div className="h-2 bg-blue-500 rounded-full" style={{ width: "45%" }}></div>
-              </div>
-              <p className="text-xs text-muted-foreground mt-1">45% of active splits</p>
-            </div>
-
-            {/* Primary Home */}
-            <div className="p-4 rounded-xl border flex flex-col gap-2">
-              <div className="flex items-center justify-between">
-                <p className="text-sm text-muted-foreground">Primary Home</p>
-                <Home className="w-4 h-4 text-muted-foreground" />
-              </div>
               <p className="text-xl font-semibold">{user.member[0] || "—"}</p>
             </div>
 
           </div>
-        </div>
+
+
+          {/* OVERVIEW */}
+          <div className="p-6 rounded-xl bg-transparent">
+            <h2 className="text-lg font-semibold mb-4">Overview</h2>
+
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+
+              {/* Total Receipts */}
+              <div className="p-4 rounded-xl border flex flex-col gap-2">
+                <div className="flex items-center justify-between">
+                  <p className="text-sm text-muted-foreground">Average</p>
+                  <DollarSign className="w-4 h-4 text-muted-foreground" />
+                </div>
+                <p className="text-2xl font-semibold">$1,346</p>
+                <p className="text-xs text-muted-foreground mt-1">spent on November </p>
+              </div>
+
+              {/* Total Groceries */}
+              <div className="p-4 rounded-xl border flex flex-col gap-2">
+                <div className="flex items-center justify-between">
+                  <p className="text-sm text-muted-foreground">Groceries</p>
+                  <ShoppingCart className="w-4 h-4 text-muted-foreground" />
+                </div>
+                <p className="text-2xl font-semibold">54</p>
+
+                <p className="text-xs text-muted-foreground mt-1">groceries logged this week</p>
+              </div>
+
+              {/* Total Splits */}
+              <div className="p-4 rounded-xl border flex flex-col gap-2">
+                <div className="flex items-center justify-between">
+                  <p className="text-sm text-muted-foreground">Groceries Count</p>
+                  <SplitSquareHorizontal className="w-4 h-4 text-muted-foreground" />
+                </div>
+                <p className="text-2xl font-semibold">89</p>
+
+               
+                <p className="text-xs text-muted-foreground mt-1">groceries left to be splitted</p>
+              </div>
+
+              {/* Total Users */}
+              <div className="p-4 rounded-xl border flex flex-col gap-2">
+                <div className="flex items-center justify-between">
+                  <p className="text-sm text-muted-foreground">Top Store</p>
+                  <Store className="w-4 h-4 text-muted-foreground" />
+                </div>
+                <p className="text-2xl font-semibold">Haat Bazzar</p>
+                <p className="text-xs text-muted-foreground mt-1">most groceries done</p>
+              </div>
+
+              {/* House Members */}
+              <div className="p-4 rounded-xl border flex flex-col gap-2">
+                <div className="flex items-center justify-between">
+                  <p className="text-sm text-muted-foreground">Average Spent</p>
+                  <Carrot className="w-4 h-4 text-muted-foreground" />
+                </div>
+                <p className="text-2xl font-semibold">$ 24</p>
+                <p className="text-xs text-muted-foreground mt-1">per groceries</p>
+              </div>
+
+              {/* Pending Actions */}
+              <div className="p-4 rounded-xl border flex flex-col gap-2">
+                <div className="flex items-center justify-between">
+                  <p className="text-sm text-muted-foreground">Comparisons</p>
+                  <ChartNoAxesColumnIncreasing className="w-4 h-4 text-muted-foreground" />
+                </div>
+                <p className="text-2xl font-semibold">17 %</p>
+                <p className="text-xs text-muted-foreground mt-1">higher than previous month</p>
+              </div>
+
+            </div>
+          </div>
+
+
 
 
 

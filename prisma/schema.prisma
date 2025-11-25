@@ -15,24 +15,24 @@ datasource db {
 
 
 model user_model {
-  id            String          @id @unique @default(uuid())
-  name          String          @unique
-  email         String          @unique
-  role          UserRoles       @default(NONMEMBER)
-  in_house      Boolean         @default(false)
-  password      String
-  pfp           String?
-  Home home[]
-  member home_Member[]
-  buyer groceries[]
-  splits splits[]
-  receipt receipt_members[]
-  InvitationSent invitation[] @relation("Admin")
-  InvitationReceived invitation[] @relation("Members")
-  Payment_Flow_From payment_flows[] @relation("From")
-  Payment_Flow_To payment_flows[] @relation("To")
-  createdAt     DateTime        @default(now())
-  updatedAt     DateTime        @updatedAt
+id            String          @id @unique @default(uuid())
+name          String          @unique
+email         String          @unique
+role          UserRoles       @default(NONMEMBER)
+in_house      Boolean         @default(false)
+password      String
+pfp           String?
+Home home[]
+member home_Member[]
+buyer groceries[]
+splits splits[]
+receipt receipt_members[]
+InvitationSent invitation[] @relation("Admin")
+InvitationReceived invitation[] @relation("Members")
+Payment_Flow_From payment_flows[] @relation("From")
+Payment_Flow_To payment_flows[] @relation("To")
+createdAt     DateTime        @default(now())
+updatedAt     DateTime        @updatedAt
 }
 
 model home{
