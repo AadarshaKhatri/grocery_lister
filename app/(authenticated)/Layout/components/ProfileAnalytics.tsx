@@ -31,7 +31,7 @@ const ProfileAnalytics = () => {
     <section className="w-full">
 
           {/* SUMMARY CARDS (NEW) */}
-          <div className="w-full grid grid-cols-3 gap-5 pb-6">
+          <div className="w-full grid grids-cols-1 md:grid-cols-3 gap-5 pb-6">
             
             {/* Total Spent */}
             <div className="p-5 rounded-xl border flex flex-col gap-2">

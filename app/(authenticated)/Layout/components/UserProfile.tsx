@@ -1,12 +1,12 @@
 "use client"
 
 
-import { Button } from "@/components/ui/button"
 import { UserModel } from "@/lib/types"
 import axios from "axios"
 import { Calendar, CheckCircle, Mail } from "lucide-react"
 import Image from "next/image"
 import { useEffect, useState } from "react"
+import EditProfileDialog from "./EditProfileDialogue"
 
 const UserProfile = () => {
   const [profile,setProfile] = useState<UserModel | null>(null)
@@ -32,6 +32,8 @@ const UserProfile = () => {
             {/* PROFILE PIC */}
               {profile?.pfp ? (
                 <Image
+                  width={100}
+                  height={100}
                   src={profile.pfp}
                   alt="Profile"
                   className="w-32 h-32 rounded-full object-cover"
@@ -46,10 +48,8 @@ const UserProfile = () => {
               <h2 className="text-xl font-semibold">{profile?.name}</h2>
               <p className="text-xs text-muted-foreground">{profile?.role === "ADMIN" ? "Admin" : "Member"}</p>
             </div>
-
-            <Button className="w-full" variant="outline">
-              Edit Profile
-            </Button>
+            
+           <EditProfileDialog/>
 
             {/* EXTRA PROFILE INFO */}
             <div className="w-full flex flex-col gap-3 text-sm mt-2">

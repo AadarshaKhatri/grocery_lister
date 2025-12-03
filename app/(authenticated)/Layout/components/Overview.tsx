@@ -39,9 +39,9 @@ const Overview = () => {
     <section className="w-full">
            {/* OVERVIEW */}
           <div className="p-6 rounded-xl bg-transparent">
-            <h2 className="text-lg font-semibold mb-4">Overview</h2>
+            <h2 className="text-lg font-semibold mb-4">Overview for this Month</h2>
 
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
 
               {/* Total Receipts */}
               <div className="p-4 rounded-xl border flex flex-col gap-2">
