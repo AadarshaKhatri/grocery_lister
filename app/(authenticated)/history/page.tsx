@@ -7,6 +7,7 @@ import ListGroceries from "../Layout/components/ListGroceries"
 import ListReceitps from "../Layout/components/ListReceitps"
 
 const History = () => {
+  
   return (
     <LayoutWrapper>
       <section className="w-full">

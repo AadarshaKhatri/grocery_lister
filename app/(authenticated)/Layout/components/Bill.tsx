@@ -103,7 +103,11 @@ export default function Bill() {
                   </tr>
                 ))
                   :
-                  <p>No Memebers Allowed</p>
+                  <tr>
+                    <td colSpan={4} className="p-4 text-center text-gray-400">
+                      No Members Allowed
+                    </td>
+                  </tr>
               }
             </tbody>
           </table>

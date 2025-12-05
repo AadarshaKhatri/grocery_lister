@@ -65,8 +65,8 @@ const PendingRequest = () => {
                       <span className="font-bold text-primary">{req.sender?.name}</span> wants to join your house
                     </p>
 
-                    <p className="text-xs text-white flex items-center gap-1">
-                      <Clock className="w-4 h-4 text-white" />
+                    <p className="text-xs dark:text-white flex items-center gap-1">
+                      <Clock className="w-4 h-4 dark:text-white" />
                       Sent on:{" "}
                       {req.createdAt
                         ? new Date(req.createdAt).toLocaleDateString("en-US", {
@@ -87,7 +87,7 @@ const PendingRequest = () => {
                       <input defaultValue={req.id} name="id" hidden />
                       <Button
                         size="sm"
-                        className="flex items-center gap-2 cursor-pointer bg-green-600 hover:bg-green-700 text-white"
+                        className="flex items-center gap-2 cursor-pointer bg-green-600 hover:bg-green-700 dark:text-white"
                       >
                         <Check className="w-4 h-4" /> Accept
                       </Button>
@@ -98,7 +98,7 @@ const PendingRequest = () => {
                       <Button
                         size="sm"
                         
-                        className="flex items-center gap-2 cursor-pointer bg-red-700 hover:bg-red-800 text-white"
+                        className="flex items-center gap-2 cursor-pointer bg-red-700 hover:bg-red-800 dark:text-white"
                       >
                         <CircleX className="w-4 h-4" /> Reject
                       </Button>

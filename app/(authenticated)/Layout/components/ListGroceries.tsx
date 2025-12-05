@@ -147,7 +147,7 @@ const ListGroceries = () => {
                     <TableBody>
                       <TableRow>
                         <TableCell colSpan={5} className="text-center text-2xl md:text-6xl text-white py-10">
-                          No groceries were added for {activeMonth}.
+                          No groceries were splitted for {activeMonth}.
                         </TableCell>
                       </TableRow>
                     </TableBody>
@@ -171,7 +171,7 @@ const ListGroceries = () => {
                           </TableCell>
 
                           <TableCell>${item.price}</TableCell>
-                          <TableCell className="text-green-800">{item.status === "COMPLETED" && "Splitted"}</TableCell>
+                          <TableCell className={`${item.status === "COMPLETED" ? "text-green-500 dark:text-green-700": "text-red-500 dark:text-red-700"}`}>{item.status === "COMPLETED" ? "Splitted" : "Not Splitted"}</TableCell>
                         </TableRow>
                       ))}
                     </TableBody>

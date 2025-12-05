@@ -1,6 +1,13 @@
 @import "tailwindcss";
 @plugin "tailwindcss-animate";
 
+
+/* .dark {
+  --background: oklch(0 0 0);
+  --foreground: oklch(0.95 0.1 240);
+ 
+} */
+
 /* Inline theme variables for Tailwind usage */
 @theme inline {
   --color-background: var(--background);
@@ -45,24 +52,25 @@
 /* Light mode default variables */
 :root {
   --radius: 0.625rem;
-  --background: oklch(0.9 0.1 240);
-  --foreground: oklch(0.15 0.1 240);
-  --card: oklch(0.85 0.08 240);
-  --card-foreground: oklch(0.2 0.1 240);
-  --popover: oklch(0.85 0.08 240);
-  --popover-foreground: oklch(0.2 0.1 240);
-  --primary: oklch(0.25 0.2 240);
-  --primary-foreground: oklch(0.95 0.1 240);
-  --secondary: oklch(0.8 0.08 240);
-  --secondary-foreground: oklch(0.25 0.15 240);
-  --muted: oklch(0.75 0.06 240);
-  --muted-foreground: oklch(0.4 0.08 240);
-  --accent: oklch(0.75 0.08 240);
-  --accent-foreground: oklch(0.2 0.12 240);
-  --border: oklch(0.7 0.05 240);
-  --input: oklch(0.7 0.05 240);
-  --ring: oklch(0.5 0.12 240);
+  --background: oklch(100% 0 0);
+  --foreground: oklch(0% 0 0);
+  --card: oklch(98% 0 0);
+  --card-foreground: oklch(0% 0 0);
+  --popover: oklch(100% 0 0);
+  --popover-foreground: oklch(0% 0 0);
+  --primary: oklch(0% 0 0);
+  --primary-foreground: oklch(100% 0 0);
+  --secondary: oklch(95% 0 0);
+  --secondary-foreground: oklch(0% 0 0);
+  --muted: oklch(97% 0 0);
+  --muted-foreground: oklch(50% 0 0);
+  --accent: oklch(95% 0 0);
+  --accent-foreground: oklch(0% 0 0);
+  --border: oklch(90% 0 0);
+  --input: oklch(100% 0 0);
+  --ring: oklch(70% 0 0);
 }
+
 
 /* Dark mode via media query */
 @media (prefers-color-scheme: dark) {

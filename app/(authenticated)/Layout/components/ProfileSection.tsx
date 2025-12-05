@@ -5,7 +5,6 @@ import UserProfile from "./UserProfile";
 import ProfileAnalytics from "./ProfileAnalytics";
 import Overview from "./Overview";
 
-// STATIC USER DATA
 
 
 export default function ProfileDashboard() {

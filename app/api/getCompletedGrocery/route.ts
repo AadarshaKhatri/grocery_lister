@@ -20,7 +20,6 @@ export async function GET(){
     const data = await prisma.groceries.findMany({
       where:{
         house_id:String(house_id),
-        status:"COMPLETED"
       },
       include:{
         bought_by:true,

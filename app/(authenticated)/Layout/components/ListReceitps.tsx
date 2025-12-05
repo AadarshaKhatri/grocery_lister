@@ -121,7 +121,7 @@ const ListReceitps = () => {
         {/* Share Summary */}
         <Card className="shadow-sm border-0">
             <CardHeader>
-              <CardTitle className="text-xs font-semibold text-secondary uppercase tracking-wide">
+              <CardTitle className="text-xs font-semibold dark:text-secondary uppercase tracking-wide">
                 Receipt Created On <strong>{ receipt && new Date(receipt.created_at).toLocaleDateString("en-US",{
                   day:"2-digit",
                   month:"long",
@@ -182,7 +182,7 @@ const ListReceitps = () => {
         {/* Member Balances Table */}
         <Card className="flex-1 shadow-sm border-0 overflow-x-auto">
           <CardHeader>
-            <CardTitle className="text-xs font-semibold text-secondary">Balances</CardTitle>
+            <CardTitle className="text-xs font-semibold dark:text-secondary">Balances</CardTitle>
           </CardHeader>
           <CardContent>
             <table className="w-full text-left border-collapse">
