@@ -67,8 +67,7 @@ export async function GET(){
 
     const total_logged = this_month_groc.length
 
-    const not_splitted_groceries =  await prisma.groceries.groupBy({
-      by:['status'],
+    const not_splitted_groceries =  await prisma.groceries.findMany({
       where:{
         house_id:houseID,
         status:"NOT_COMPLETED"
