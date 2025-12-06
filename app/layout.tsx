@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import {  Geist_Mono } from "next/font/google";
-import "./globals.css";
 import { Toaster } from "sonner";
 
-
+import "./globals.css"
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -21,11 +20,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" >
       <body
         className={`${geistMono.variable} antialiased h-screen dark`}
       >
-        <Toaster duration={1500} position="top-right"/>
+        <Toaster richColors duration={1500} position="top-right"/>
         {children}
       </body>
     </html>

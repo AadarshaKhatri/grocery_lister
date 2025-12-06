@@ -1,11 +1,12 @@
+
 export type ActionState = {
   message:string | string[] | null | undefined;
   error:string | null | undefined | string[] 
-  success:boolean;
+  success:boolean | undefined;
 }
 
 export const InitalActionState : ActionState = {
-  success:false,
+  success:undefined,
   message:null,
   error:null,
 }
@@ -116,3 +117,36 @@ export interface Splits {
   groc?: Groceries;
 }
 
+
+
+export interface Receipt {
+  id: string;
+  total_amount:number;
+  split_amount: number;
+  house:Home;
+  receipt_members:Receipt_members[];
+  payment_flows:Payment_flows[];
+  created_at: Date;
+
+
+
+}
+
+export interface Receipt_members {
+  id: string;
+  receipt? : Receipt;
+  user: UserModel;
+  amount_spent : number;
+  shared_owned: number;
+  net_balance:number;
+  createdAt : Date;
+}
+
+export interface Payment_flows {
+  id:string;
+  receipt?: Receipt;
+  from_user? :UserModel;
+  to_user?: UserModel;
+  amount: number,
+  createdAt: Date;
+}

@@ -17,21 +17,28 @@ export async function GET(){
     }
     //Finding the House that the user is in
     const house = await prisma.home.findFirst({
-      where:{
-        OR:[
-          {admin_id:String(userId)},
-          {members:{
-            some:{
-              id:String(userId),
-            }
-          }}
-        ]
-      }
+      where: {
+        OR: [
+          { admin_id: String(userId) }, 
+          { members: { some: { member_id: String(userId) } } },
+        ],
+      },
     })
-    console.log("The found house is", house?.name)
+
+    if (!house){
+      return NextResponse.json({
+        message:"No House Found!"
+      },{
+        status:404
+      })
+    }
+    
     const data = await prisma.home_Member.findMany({
       where:{
-        id:house?.id
+        house_id:house?.id
+      },
+      include:{
+        member:true
       }
     })
 

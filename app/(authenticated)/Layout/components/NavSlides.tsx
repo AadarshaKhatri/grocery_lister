@@ -29,7 +29,7 @@ const NavSlides = () => {
 
     {icon:BookDashed,label:"DashBoard",link:"/dashboard"},
     {icon:History,label:"History",link:"/history"},
-    {icon:User,label:"Profile",link:"/profie"}
+    {icon:User,label:"Profile",link:"/profile"}
 
   ]
   return (

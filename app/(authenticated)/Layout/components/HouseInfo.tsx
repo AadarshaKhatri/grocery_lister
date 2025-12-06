@@ -44,7 +44,7 @@ const HouseInfo = () => {
 
 
             {userRole === "ADMIN" && pendingRequests && pendingRequests.length > 0 && (
-              <div className="order-1 md:order-2 w-full md:w-1/3 max-h-[400px] overflow-y-auto scrollbar-hide">
+              <div className="order-1 md:order-2 w-full md:w-[700px] max-h-[400px] overflow-y-auto scrollbar-hide">
                 <PendingRequest/>
               </div>
             )}
