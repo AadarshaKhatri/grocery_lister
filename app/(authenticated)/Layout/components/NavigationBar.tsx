@@ -1,4 +1,3 @@
-import { ShoppingBasket } from "lucide-react"
 import LogOutButton from "./LogOutButton"
 import NavSlides from "./NavSlides"
 import Image from "next/image"

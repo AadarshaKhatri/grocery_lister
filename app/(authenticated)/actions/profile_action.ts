@@ -1,6 +1,6 @@
 "use server"
 
-import { getUserId } from "@/app/(not_authenticated)/session";
+import { getUserHouseID, getUserId } from "@/app/(not_authenticated)/session";
 import prisma from "@/lib/prisma";
 import { ActionState } from "@/lib/types";
 import { UpdateScheam } from "@/lib/zod-schemas/auth";
@@ -146,5 +146,91 @@ async function DeleteImage(key:string) {
   } catch (error) {
     console.log(error)
     return false;
+  }
+}
+
+
+
+export async function house_leave(prevState:ActionState,formdata:FormData):Promise<ActionState>{
+  try{
+    const id = formdata.get('id') as string
+    const house_id = await getUserHouseID()
+
+    if(!id || !house_id){
+      return{
+        success:false,
+        error:"Failed to get the data",
+        message:null
+      }
+    }
+    
+    const found_user  = await prisma.user_model.findUnique({
+      where:{
+        id:String(id)
+      }
+    })
+
+    if(!found_user){
+      return{
+        success:false,
+        message:null,
+        error:"User not found!"
+      }
+    }
+
+    await prisma.home_Member.deleteMany({
+      where:{
+        member_id:id
+      }
+    })
+
+    const remainingMembers = await prisma.home_Member.findMany({
+      where: { house_id: house_id },
+    });
+
+    const memberCount = remainingMembers.length;
+
+
+    const groceriesList = await prisma.groceries.findMany({
+      where: {
+        house_id: house_id
+      },
+    });
+
+    const groceryIds = groceriesList.map(g => g.id);
+
+    await prisma.splits.deleteMany({
+      where: {
+        user_id: id,
+        groc_id: { in: groceryIds }
+      }
+    });
+
+    // 6. For each grocery, recalculate new splits
+    for (const grocery of groceriesList) {
+      const newShareAmount = grocery.price / memberCount;
+
+      await prisma.splits.updateMany({
+        where: { groc_id: grocery.id },
+        data: { share_amount: newShareAmount }
+      });
+    }
+
+
+
+    console.log("You hit leave home!")
+    return {
+      success:false,
+      error:null,
+      message:null
+    }
+
+  }catch(error){
+    console.log(error)
+    return{
+      success:false,
+      error:"Failed to leave the house",
+      message:null
+    }
   }
 }

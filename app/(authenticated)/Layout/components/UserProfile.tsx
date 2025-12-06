@@ -3,10 +3,11 @@
 
 import { UserModel } from "@/lib/types"
 import axios from "axios"
-import { Calendar, CheckCircle, Mail } from "lucide-react"
+import { Calendar, CheckCircle,  Mail } from "lucide-react"
 import Image from "next/image"
 import { useEffect, useState } from "react"
 import EditProfileDialog from "./EditProfileDialogue"
+import LeaveHouse from "./LeaveHouse"
 
 const UserProfile = () => {
   const [profile,setProfile] = useState<UserModel | null>(null)
@@ -114,6 +115,13 @@ const UserProfile = () => {
                   />
                   <span>Status: {profile?.in_house ? "In House" : "Not In House"}</span>
                 </div>
+
+                {
+                  profile?.role !== "ADMIN" ? 
+                   <LeaveHouse/>
+                  :
+                  null
+                }
 
 
               </div>
