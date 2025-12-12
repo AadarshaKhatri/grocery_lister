@@ -8,15 +8,15 @@ const nextConfig: NextConfig = {
     }
   },
    images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "grocerylister.s3.ap-southeast-2.amazonaws.com",
-        port: "",
-        pathname: "/**",
-      },
-    ],
+      domains:["hcmxpwhuhbzdzeextsil.supabase.co","undraw.co"]
   },
+  webpack: (config) => {
+    config.externals.push({
+      'node:crypto': 'commonjs crypto',
+    });
+    return config;
+  },
+  
 };
 
 export default nextConfig;
