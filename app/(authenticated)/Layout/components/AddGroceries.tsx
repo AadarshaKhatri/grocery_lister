@@ -25,7 +25,7 @@ import { useActionState, useEffect, useState } from "react"
 import { createGrocery } from "../../actions/grocery_action"
 import { InitalActionState } from "@/lib/types"
 import { toast } from "sonner"
-import { getUserHouseID } from "@/app/(not_authenticated)/session"
+import { getUserHouseID } from "@/app/(not_authenticated)/action"
 
 
 const AddGroceries = () => {

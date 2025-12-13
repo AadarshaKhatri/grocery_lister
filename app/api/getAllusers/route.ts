@@ -1,4 +1,4 @@
-import { getUserId, getUserRole } from "@/app/(not_authenticated)/session"
+import { getUserId, getUserRole } from "@/app/(not_authenticated)/action"
 import prisma from "@/lib/prisma"
 import { NextResponse } from "next/server"
 

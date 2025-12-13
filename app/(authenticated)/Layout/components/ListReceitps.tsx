@@ -12,7 +12,8 @@ const ListReceitps = () => {
    useEffect(()=>{
 
     async function fetch_request(){
-       setLoading(true)
+      try{
+        setLoading(true)
        const requests = await (await axios.get("/api/getAllReceipts")).data
        console.log("Invitation Data",requests)
        if (requests.length === 0) {
@@ -20,7 +21,12 @@ const ListReceitps = () => {
         return
       }
        setReceipt(requests)
-       setLoading(false)
+      }catch{
+        setReceipt(null)
+      }
+       finally{
+         setLoading(false)
+       }
       
     }
     fetch_request()
@@ -113,6 +119,8 @@ const ListReceitps = () => {
       </div>
         ) :
         (
+        receipts ? 
+
         <div className=" pt-5 md:pt-10 flex flex-col justify-center items-center gap-10">
 
         {receipts?.map((receipt,index)=>(
@@ -213,6 +221,10 @@ const ListReceitps = () => {
         </div>
 
         ))}
+        </div>
+        :
+        <div className="w-full">
+          <h2 className="text-4xl font-bold">No Receipts Available</h2>
         </div>
         )
 

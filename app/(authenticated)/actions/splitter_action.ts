@@ -2,7 +2,7 @@
 
 
 
-import { getUserHouseID } from "@/app/(not_authenticated)/session";
+import { getUserHouseID } from "@/app/(not_authenticated)/action";
 import prisma from "@/lib/prisma";
 import { ActionState } from "@/lib/types";
 import { revalidatePath } from "next/cache";

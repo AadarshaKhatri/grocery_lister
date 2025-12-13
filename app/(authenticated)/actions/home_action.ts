@@ -2,7 +2,7 @@
 
 
 
-import {  getUserId, getUserRole } from "@/app/(not_authenticated)/session"
+import {  getUserId, getUserRole } from "@/app/(not_authenticated)/action"
 import prisma from "@/lib/prisma"
 import { ActionState } from "@/lib/types"
 import { HomeSchema } from "@/lib/zod-schemas/home"

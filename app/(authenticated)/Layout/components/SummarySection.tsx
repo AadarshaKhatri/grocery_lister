@@ -7,23 +7,31 @@ import { Users, DollarSign, PieChart, Star } from "lucide-react";
 
 const SummarySection = () => {
 
-  const [receipt,setReceipt] = useState<Receipt | null>()
+  const [receipt,setReceipt] = useState<Receipt | null>(null)
   const [loading,setLoading] = useState<boolean>(false)
 
    useEffect(()=>{
 
-    async function fetch_request(){
-       setLoading(true)
-       const requests = await (await axios.get("/api/getLatestReceipt")).data
-       console.log("Invitation Data",requests)
-       if (requests.length === 0) {
+   async function fetch_request() {
+      try {
+        setLoading(true)
+        const response = await axios.get("/api/getLatestReceipt")
+        const requests = response.data
+        console.log("Invitation Data", requests)
+
+        if (!requests || requests.length === 0) {
+          setReceipt(null)
+        } else {
+          setReceipt(requests)
+        }
+      } catch (error) {
+        console.error(error)
         setReceipt(null)
-        return
+      } finally {
+        setLoading(false) 
       }
-       setReceipt(requests)
-       setLoading(false)
-      
     }
+
     fetch_request()
 
   },[]) 
@@ -50,6 +58,7 @@ const SummarySection = () => {
         :
 
         (
+          receipt && receipt.receipt_members.length > 0 ?
           <div className="w-full flex flex-col justify-center items-center md:flex-row gap-6 md:gap-10">
             <Card className="shadow-sm border-0">
                 <CardHeader>
@@ -137,6 +146,11 @@ const SummarySection = () => {
                 </table>
               </CardContent>
             </Card>
+        </div>
+        :
+        <div className="w-full flex flex-col justify-center items-center">
+          <h3>No Receipts Created</h3>
+
         </div>
         )
       }

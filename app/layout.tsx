@@ -10,7 +10,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Grocery Spliter",
+  title: "Trollio",
   description: "Split your bills at instant ",
 };
 

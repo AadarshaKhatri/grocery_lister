@@ -7,16 +7,20 @@ const nextConfig: NextConfig = {
       bodySizeLimit:"3mb"
     }
   },
-   images: {
-      domains:["hcmxpwhuhbzdzeextsil.supabase.co","undraw.co"]
+    images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "hcmxpwhuhbzdzeextsil.supabase.co",
+        pathname: "/storage/v1/object/public/**", // allow all images in your public folder
+      },
+      {
+        protocol: "https",
+        hostname: "undraw.co",
+        pathname: "/**",
+      },
+    ],
   },
-  webpack: (config) => {
-    config.externals.push({
-      'node:crypto': 'commonjs crypto',
-    });
-    return config;
-  },
-  
 };
 
 export default nextConfig;

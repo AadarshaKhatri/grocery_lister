@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { getUserRole } from "@/app/(not_authenticated)/session"
+import { getUserRole } from "@/app/(not_authenticated)/action"
 import PendingRequest from "./PendingRequest"
 import SplitterInfo from "./SplitterInfo"
 import { Invitation } from "@/lib/types"

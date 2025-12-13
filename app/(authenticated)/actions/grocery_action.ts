@@ -1,12 +1,13 @@
 "use server"
 
-import { getUserId, getUserRole } from "@/app/(not_authenticated)/session"
+
 import prisma from "@/lib/prisma"
 import { ActionState } from "@/lib/types"
 import { GroceriesSchema } from "@/lib/zod-schemas/groceries"
 import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 import { createSplitGroceries } from "./splitter_action"
+import { getUserId, getUserRole } from "@/app/(not_authenticated)/action"
 
 
 export async function createGrocery(prevState:ActionState,formdata:FormData): Promise<ActionState>{

@@ -1,4 +1,4 @@
-import { getUserHouseID, getUserId } from "@/app/(not_authenticated)/session"
+import { getUserHouseID, getUserId } from "@/app/(not_authenticated)/action"
 import prisma from "@/lib/prisma"
 import { NextResponse } from "next/server"
 
@@ -100,8 +100,7 @@ export async function GET(){
       comparison:percentChange
 
   })
-  }catch(error){
-    console.log(error)
+  }catch{
     return NextResponse.json({
       message:"Failed to get the data"
     },

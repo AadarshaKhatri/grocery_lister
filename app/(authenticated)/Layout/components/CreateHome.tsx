@@ -62,9 +62,9 @@ const CreateHome = () => {
   return (
     <section className="w-full container">
       <div className="w-full flex flex-row gap-2 justify-evenly items-center">
-        <h4 className="text-sm pb-5 text-secondary">1. Register House</h4>
-        <h4 className="text-sm pb-5 text-secondary">2. Send Invitation to members</h4>
-        <h4 className="text-sm pb-5 text-secondary">3. Create</h4>
+        <h4 className="text-sm pb-5 dark:text-secondary">1. Register House</h4>
+        <h4 className="text-sm pb-5 dark:text-secondary">2. Send Invitation to members</h4>
+        <h4 className="text-sm pb-5 dark:text-secondary">3. Create</h4>
       </div>
 
       <form className="w-full" action={createHomeAction}>

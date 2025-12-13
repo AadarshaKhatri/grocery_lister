@@ -3,7 +3,7 @@
 import GroceryTable from "../Layout/components/GroceryTable"
 import LayoutWrapper from "../Layout/LayoutWrapper"
 import { useEffect, useState } from "react"
-import {   getUserRole } from "@/app/(not_authenticated)/session"
+import {   getUserRole } from "@/app/(not_authenticated)/action"
 import HouseSearch from "../Layout/components/HouseSearch"
 import { toast } from "sonner"
 import HeaderSec from "../Layout/components/HeaderSec"

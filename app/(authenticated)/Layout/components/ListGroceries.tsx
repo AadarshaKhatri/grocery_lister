@@ -119,6 +119,7 @@ const ListGroceries = () => {
 
               {/* If no groceries */}
               {!groceries || groceries.length === 0 ? (
+                <TableBody>
                 <TableRow>
                   <TableCell colSpan={5}>
                     <div className="w-full flex justify-center items-center py-20">
@@ -128,6 +129,7 @@ const ListGroceries = () => {
                     </div>
                   </TableCell>
                 </TableRow>
+                </TableBody>
               ) : (
                 <>
                   {/* Table Header */}

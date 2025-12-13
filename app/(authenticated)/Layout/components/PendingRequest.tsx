@@ -31,17 +31,14 @@ const PendingRequest = () => {
   },[]) 
 
   useEffect(() => {
+    if (acceptstate?.success === undefined || acceptstate.success ===null) return
     if (acceptstate?.success === false) toast.error(acceptstate?.error)
-    if (acceptstate?.success !== false) {
-      toast.success("Request Accept. Moving the user inside the house!")
-    }
+   
   }, [acceptstate])
 
   useEffect(()=>{
+    if (rejectstate?.success === undefined || rejectstate.success ===null) return
     if(rejectstate?.success === false) toast.error(rejectstate?.error)
-    if (rejectstate?.success !== false) {
-      toast.success("Request Rejected!")
-    }
   },[rejectstate])
 
   return (
