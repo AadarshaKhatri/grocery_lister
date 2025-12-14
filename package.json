@@ -44,6 +44,7 @@
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "react-hook-form": "^7.63.0",
+    "sharp": "^0.34.5",
     "sonner": "^2.0.7",
     "stream-browserify": "^3.0.0",
     "supabase": "^2.67.0",
