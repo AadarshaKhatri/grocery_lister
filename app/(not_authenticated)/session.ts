@@ -28,9 +28,8 @@ export async function decrypt(session: string | undefined = '') {
     else{
       return null
     }
-  } catch (error) {
-    console.log(error)
-    console.log('Failed to verify session')
+  } catch {
+    return null
   }
 }
 

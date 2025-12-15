@@ -20,6 +20,7 @@ import { InitalActionState, UserModel } from "@/lib/types"
 import axios from "axios"
 import { updateUserProfile } from "../../actions/profile_action"
 import { toast } from "sonner"
+import Image from "next/image"
 
 export default function EditProfileDialog() {
   const [user,setUser] = useState<UserModel | null>(null)
@@ -78,16 +79,18 @@ export default function EditProfileDialog() {
                   {/* preview */}
                   {
                    user && user?.pfp !== null ? 
-                  <div className="w-20 h-20 rounded-full overflow-hidden border">
-                    <img
+                  <div className="w-20 h-16 rounded-full overflow-hidden border">
+                    <Image
+                    quality={100}
                       src={user?.pfp || ""}
                       alt="Your avatar"
                       className="w-full h-full object-cover"
                     />
                   </div>
                     :
-                  <div className="w-20 h-20 rounded-full overflow-hidden border">
-                    <img
+                  <div className="w-20 h-16 rounded-full overflow-hidden border">
+                    <Image
+                    quality={100}
                       src="https://avatars.githubusercontent.com/u/9919?s=200&v=4"
                       alt="Your avatar"
                       className="w-full h-full object-cover"

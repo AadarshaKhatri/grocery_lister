@@ -48,9 +48,9 @@ export async function updateUserProfile(prevState:ActionState,formdata:FormData)
         error: update_form.error.issues.map(e => e.message).join(", "), // flatten
       }
     }
-    
-    const res = await UploadImage(profile)
-  
+    let res;
+    if(profile.size !== 0){
+    res = await UploadImage(profile)
     if(!res){
       return {
         success:false,
@@ -58,7 +58,6 @@ export async function updateUserProfile(prevState:ActionState,formdata:FormData)
         message:null,
       }
     }
-      
     const found_user = await prisma.user_model.findUnique({
       where:{
         id:String(userId)
@@ -80,6 +79,26 @@ export async function updateUserProfile(prevState:ActionState,formdata:FormData)
 
       }
     })
+    }else{
+      const found_user = await prisma.user_model.findUnique({
+      where:{
+        id:String(userId)
+      }
+    })
+
+    await prisma.user_model.update({
+      where:{
+        id:found_user?.id
+      },
+      data:{
+        name:username,
+        email:email,
+
+      }
+    })
+    }
+      
+    
   }catch(error){
     console.log(error)
     return {
