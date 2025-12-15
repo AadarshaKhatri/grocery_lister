@@ -165,6 +165,7 @@ const UpdateGrocery: React.FC<UpdateGroceryProps> = ({ grocery_id }) => {
                       <SelectItem value="Haat Bazar">Haat Bazzar</SelectItem>
                       <SelectItem value="Woolworths">Woolies</SelectItem>
                       <SelectItem value="Coles">Coles</SelectItem>
+                       <SelectItem value="Desi Bazar">Desi Bazzar</SelectItem>
                       <SelectItem value="Kmart">Kmart</SelectItem>
                       <SelectItem value="Others">Others...</SelectItem>
                     </SelectGroup>

@@ -209,3 +209,17 @@ export async function deleteGrocery(id: string) {
   revalidatePath("/dashboard", "layout")
   redirect("/dashboard")
 }
+
+
+export async function deleteOldGrocery(){
+  const onYearAgo = new Date()
+  onYearAgo.setFullYear(onYearAgo.getFullYear() - 1)
+
+  await prisma.groceries.deleteMany({
+    where:{
+      created_At:{
+        lt:onYearAgo
+      }
+    }
+  })
+}

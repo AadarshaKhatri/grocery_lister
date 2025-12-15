@@ -51,7 +51,7 @@ const HouseSearch = () => {
             <Tabs defaultValue="join" className="w-full flex flex-col ">
               {/* Tabs header */}
               <TabsList className="bg-primary/0 gap-x-2 flex justify-end items-end">
-                <TabsTrigger value="join" className="">All Houses (99)</TabsTrigger>
+                <TabsTrigger value="join" className="">All Houses</TabsTrigger>
                 <TabsTrigger value="create" className="">Create House</TabsTrigger>
               </TabsList>
 
@@ -73,8 +73,8 @@ const HouseSearch = () => {
           <Tabs defaultValue="homes" className="w-full flex flex-col ">
             {/* Tabs header */}
             <TabsList className="bg-primary/0 gap-x-2 flex justify-end items-end">
-              <TabsTrigger value="homes" className="">All Homes (99+)</TabsTrigger>
-              <TabsTrigger value="invited" className="">Invited (0)</TabsTrigger>
+              <TabsTrigger value="homes" className="">All Homes</TabsTrigger>
+              <TabsTrigger value="invited" className="">Invited</TabsTrigger>
             </TabsList>
 
             {/* Invited tab content */}

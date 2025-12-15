@@ -110,7 +110,11 @@ const GroceryTable = () => {
                   <TableCell>{item.bought_by?.name}</TableCell>
                   <TableCell>{item.shop_name}</TableCell>
                   <TableCell className="hidden md:flex font-medium py-2">
-                    {item.created_At ? new Date(item.created_At).toLocaleDateString() : "Unknown"}
+                    {item.created_At ? new Date(item.created_At).toLocaleDateString("en-US",{
+                      day:"numeric",
+                      month:"short",
+                      year:"2-digit"
+                    }) : "Unknown"}
                   </TableCell>
                   <TableCell>${item.price}</TableCell>
                   {role == "ADMIN" && (
