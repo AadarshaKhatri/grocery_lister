@@ -11,6 +11,10 @@ import { redirect } from "next/navigation";
 import { supabase } from "@/lib/supbase";
 
 
+interface GroceryList {
+  id:string,
+  price:number,
+}
 export async function updateUserProfile(prevState:ActionState,formdata:FormData):Promise<ActionState>{
   console.log("FormData",formdata)
   try{
@@ -207,13 +211,18 @@ export async function house_leave(prevState:ActionState,formdata:FormData):Promi
     const memberCount = remainingMembers.length;
 
 
-    const groceriesList = await prisma.groceries.findMany({
+    const groceriesList : GroceryList[]  = await prisma.groceries.findMany({
       where: {
         house_id: house_id
       },
+      select:{
+        id:true,
+        price:true,
+
+      }
     });
 
-    const groceryIds = groceriesList.map(g => g.id);
+    const groceryIds = groceriesList.map( (g) => g.id);
 
     await prisma.splits.deleteMany({
       where: {

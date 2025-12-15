@@ -2,7 +2,7 @@
 
 
 import prisma from "@/lib/prisma"
-import { ActionState } from "@/lib/types"
+import { ActionState, Splits } from "@/lib/types"
 import { GroceriesSchema } from "@/lib/zod-schemas/groceries"
 import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
@@ -145,7 +145,7 @@ export async function updateGrocery(prevState:ActionState,formdata:FormData):Pro
 
       // Update all splits
       await prisma.$transaction(
-        splits.map((s) =>
+        splits.map((s : Splits) =>
           prisma.splits.update({
             where: { id: s.id },
             data: {

@@ -4,9 +4,75 @@
 
 import { getUserHouseID } from "@/app/(not_authenticated)/action";
 import prisma from "@/lib/prisma";
-import { ActionState } from "@/lib/types";
+import { ActionState, Groceries, HomeMember, Splits} from "@/lib/types";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+
+// interface memeber_types {
+//   id: string;
+//   house_id: string;
+//   member_id: string;
+//   joined_at: Date;
+//   member?: {
+//     id: string;
+//       name: string;
+//       email: string;
+//       role: string;
+//       in_house: boolean;
+//       password: string;
+//       pfp?: string | null;
+//       createdAt: Date;
+//       updatedAt: Date;
+//   };
+// }
+
+// interface groceries_tpyes {
+//     id: string;
+//     shop_name: string;
+//     month?: string | null;
+//     price: number;
+//     buyer_id: string;
+//     status: string;
+//     created_At: Date;
+// }
+
+// interface splits_types{
+//   id: string;
+//   user_id: string;
+//   groc_id: string;
+//   share_amount: number;
+//   paid_amount: number;
+//   created_at: Date;
+
+//   user:{
+//     id: string;
+//       name: string;
+//       email: string;
+//       role: string;
+//       in_house: boolean;
+//       password: string;
+//       pfp?: string | null;
+//       createdAt: Date;
+//       updatedAt: Date;
+//   },
+//   groc:{
+//       id: string;
+//       shop_name: string;
+//       month?: string | null;
+//       price: number;
+//       buyer_id: string;
+//       status: string;
+//       created_At: Date;
+//   }
+// }
+
+type ExtendedClient = typeof prisma;
+
+export type PrismaTransactionClient = Omit<
+  ExtendedClient, 
+  '$connect' | '$disconnect' | '$on' | '$transaction' | '$use' | '$extends'
+>;
+
 
 export async function createSplitGroceries(
   groceries_id: string,
@@ -25,7 +91,7 @@ export async function createSplitGroceries(
       };
     }
 
-    const members = await prisma.home_Member.findMany({
+    const members : HomeMember[] = await prisma.home_Member.findMany({
       where: { house_id },
       include: { member: true },
     });
@@ -42,7 +108,7 @@ export async function createSplitGroceries(
     const shareAmount = Math.round(price / members.length);
 
     // Prepare split rows
-    const splitRows = members.map((member) => ({
+    const splitRows = members.map((member : HomeMember) => ({
       groc_id: groceries_id,
       user_id: member.member_id,
       share_amount: shareAmount,
@@ -71,7 +137,7 @@ export async function createReceipt(
   prevState: ActionState,
   formdata: FormData
 ): Promise<ActionState> {
-  console.log("Confirm Split Hit Sucessfull");
+
   console.log("Form Data", formdata);
   try {
     // Getting the house_id
@@ -91,7 +157,7 @@ export async function createReceipt(
     });
 
     //Getting the Groceries of the house
-    const groceries = await prisma.groceries.findMany({
+    const groceries : Groceries[]  = await prisma.groceries.findMany({
       where: {
         house_id: house_id,
         status: "NOT_COMPLETED",
@@ -106,8 +172,8 @@ export async function createReceipt(
       };
     }
 
-    const groc_id_list = groceries.map((g) => g.id);
-    const splits = await prisma.splits.findMany({
+    const groc_id_list = groceries.map((g : Groceries) => g.id);
+    const splits : Splits[] = await prisma.splits.findMany({
       where: {
         groc_id: {
           in: groc_id_list,
@@ -118,7 +184,13 @@ export async function createReceipt(
         groc: true,
       },
     });
-    const userTotals = splits.reduce((acc, split) => {
+    const userTotals = splits.reduce((acc : Record<string, {
+                                          user_id: string;
+                                          totalPaid: number;
+                                          totalShare: number;
+                                          balance: number;
+                                        }>
+                                            , split :Splits) => {
       const userId = split.user_id;
       if (!acc[userId]) {
         acc[userId] = {
@@ -144,8 +216,8 @@ export async function createReceipt(
 
     const payment_flow = Object.values(generatePayments(receipt_object));
 
-    
-    await prisma.$transaction(async (tx)=>{
+    async function runTranscation(){
+    await prisma.$transaction(async (tx :PrismaTransactionClient)=>{
 
       const new_receipt = await tx.receipt.create({
           data: {
@@ -214,7 +286,8 @@ export async function createReceipt(
         },
       });
     })
-
+  }
+  await runTranscation()
 
   } catch (error) {
     console.log(error);

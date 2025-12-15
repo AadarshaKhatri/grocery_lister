@@ -37,7 +37,8 @@ export interface UserModel {
   id: string;
   name: string;
   email: string;
-  role: UserRoles;
+  // role: UserRoles;
+  role:string,
   in_house: boolean;
   password: string;
   pfp?: string | null;
@@ -96,7 +97,8 @@ export interface Groceries {
   month?: string | null;
   price: number;
   buyer_id: string;
-  status: Split_Status;
+  // status: Split_Status;
+  status:string,
   created_At: Date;
 
   // Relations
