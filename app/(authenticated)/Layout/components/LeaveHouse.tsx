@@ -34,7 +34,7 @@ const LeaveHouse = () => {
       toast.error(state.error)
     }
     else if (state.success === true) {
-      toast.success("Hit..")
+      toast.success(`Leaving the house...`)
     }
   },[state])
   return (
@@ -72,7 +72,7 @@ const LeaveHouse = () => {
                 </DialogClose>
                   <form action={LeaveHouseAction}> 
                     <Input name="id" type="hidden" defaultValue={user?.id}/>
-                  <Button variant={"secondary"}>
+                  <Button type="submit" variant={"secondary"}>
                     Confirm
                   </Button>
                 </form>

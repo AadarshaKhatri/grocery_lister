@@ -9,6 +9,7 @@ import { useActionState, useEffect } from "react"
 import { LoginUser } from "@/app/(not_authenticated)/action/action"
 import { InitalActionState } from "@/lib/types"
 import { toast } from "sonner"
+import Image from "next/image"
 
 export function LoginForm({
   className,
@@ -73,7 +74,15 @@ export function LoginForm({
             </div>
           </form>
           <div className="bg-muted relative hidden md:block">
-            <div className="w-full h-full"></div>
+          <div className="w-full h-full">
+                        <Image
+                        src={"/form.png"}
+                        fill
+                        alt="Form Image"
+                        quality={100}
+                        className="w-full h-full object-cover cursor-not-allowed"
+                        />
+                      </div>
           </div>
         </CardContent>
       </Card>

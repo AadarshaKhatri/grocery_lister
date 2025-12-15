@@ -11,6 +11,7 @@ import {  InitalActionState } from "@/lib/types"
 import { toast } from "sonner"
 import { redirect } from "next/navigation"
 import { Checkbox } from "@/components/ui/checkbox"
+import Image from "next/image"
 
 
 export function RegisterForm({
@@ -34,7 +35,15 @@ export function RegisterForm({
       <Card className="border-primary-10 border-2 overflow-hidden p-0">
         <CardContent className="grid p-0 md:grid-cols-2">
             <div className="bg-muted relative hidden md:block">
-            <div className="w-full h-full"></div>
+            <div className="w-full h-full">
+              <Image
+              src={"/form.png"}
+              alt="Form Image"
+              fill
+              quality={100}
+              className="w-full h-full object-cover"
+              />
+            </div>
           </div>
           <form action={register_action} className="p-6 md:p-8">
             <div className="flex flex-col gap-10">
@@ -78,7 +87,7 @@ export function RegisterForm({
               
               {/* CheckBox */}
                    <div className="flex items-center gap-3">
-                    <Checkbox name="admin" id="admin"/>
+                    <Checkbox name="admin" id="admin" className="border border-gray-400 dark:border-primary/20"/>
                     <Label htmlFor="admin">Register as Admin</Label>
                   </div>
               <Button type="submit" className="w-full cursor-pointer">

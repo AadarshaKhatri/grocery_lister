@@ -7,12 +7,16 @@ const nextConfig: NextConfig = {
       bodySizeLimit:"3mb"
     }
   },
-   images: {
+    images: {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "grocerylister.s3.ap-southeast-2.amazonaws.com",
-        port: "",
+        hostname: "hcmxpwhuhbzdzeextsil.supabase.co",
+        pathname: "/storage/v1/object/public/**", // allow all images in your public folder
+      },
+      {
+        protocol: "https",
+        hostname: "undraw.co",
         pathname: "/**",
       },
     ],

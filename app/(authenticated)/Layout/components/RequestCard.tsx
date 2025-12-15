@@ -38,7 +38,7 @@ const RequestCard = () => {
               <div className="w-full border-b-2 flex justify-between items-center p-5 md:p-8">
                 <div className="flex flex-col gap-2">
                   <p className="text-sm md:text-md sm:w-60 md:w-max">{req.name}</p>
-                  <p className="ml-5 text-sm text-secondary flex m:w-60 md:w-max">Admin of the House : {req.admin?.name || "Unknown"}</p>
+                  <p className="ml-5 text-sm text-primary/30 dark:text-secondary flex m:w-60 md:w-max">Admin of the House : {req.admin?.name || "Unknown"}</p>
                 </div>
                 <form action={requestActionState}>
                   <input defaultValue={req.name} name="house_name" hidden/>

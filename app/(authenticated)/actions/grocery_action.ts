@@ -1,13 +1,13 @@
 "use server"
 
 
-import { getUserId, getUserRole } from "@/app/(not_authenticated)/session"
 import prisma from "@/lib/prisma"
-import { ActionState } from "@/lib/types"
+import { ActionState, Splits } from "@/lib/types"
 import { GroceriesSchema } from "@/lib/zod-schemas/groceries"
 import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 import { createSplitGroceries } from "./splitter_action"
+import { getUserId, getUserRole } from "@/app/(not_authenticated)/action"
 
 
 export async function createGrocery(prevState:ActionState,formdata:FormData): Promise<ActionState>{
@@ -145,7 +145,7 @@ export async function updateGrocery(prevState:ActionState,formdata:FormData):Pro
 
       // Update all splits
       await prisma.$transaction(
-        splits.map((s) =>
+        splits.map((s : Splits) =>
           prisma.splits.update({
             where: { id: s.id },
             data: {
@@ -208,4 +208,18 @@ export async function deleteGrocery(id: string) {
   }
   revalidatePath("/dashboard", "layout")
   redirect("/dashboard")
+}
+
+
+export async function deleteOldGrocery(){
+  const onYearAgo = new Date()
+  onYearAgo.setFullYear(onYearAgo.getFullYear() - 1)
+
+  await prisma.groceries.deleteMany({
+    where:{
+      created_At:{
+        lt:onYearAgo
+      }
+    }
+  })
 }

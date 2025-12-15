@@ -25,7 +25,7 @@ import { useActionState, useEffect, useState } from "react"
 import { createGrocery } from "../../actions/grocery_action"
 import { InitalActionState } from "@/lib/types"
 import { toast } from "sonner"
-import { getUserHouseID } from "@/app/(not_authenticated)/session"
+import { getUserHouseID } from "@/app/(not_authenticated)/action"
 
 
 const AddGroceries = () => {
@@ -85,6 +85,7 @@ const AddGroceries = () => {
                             <SelectItem value="Haat Bazar">Haat Bazzar</SelectItem>
                             <SelectItem value="Woolworths">Woolies</SelectItem>
                             <SelectItem value="Coles">Coles</SelectItem>
+                            <SelectItem value="Desi Bazar">Desi Bazzar</SelectItem>
                             <SelectItem value="Kmart">Kmart</SelectItem>
                             <SelectItem value="Others">Others...</SelectItem>
                           </SelectGroup>

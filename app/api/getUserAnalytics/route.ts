@@ -1,8 +1,12 @@
-import { getUserId } from "@/app/(not_authenticated)/session"
+import { getUserId } from "@/app/(not_authenticated)/action"
 import prisma from "@/lib/prisma"
+import { Groceries } from "@/lib/types"
 import { NextResponse } from "next/server"
 
-
+interface allUserGrocTypes  {
+  price:number,
+  created_At:Date
+}
 
 export async function GET(){
   try{
@@ -29,7 +33,7 @@ export async function GET(){
       }
     })
     
-  const allUserGrocs = await prisma.groceries.findMany({
+  const allUserGrocs : allUserGrocTypes[] = await prisma.groceries.findMany({
       where: {
         buyer_id: found_user?.id,
       },
@@ -39,7 +43,7 @@ export async function GET(){
       },
     });
 
-    const user_groc_done = await prisma.groceries.findMany({
+    const user_groc_done  : Groceries []= await prisma.groceries.findMany({
       where:{
         buyer_id:found_user?.id,
         created_At:{
@@ -77,7 +81,7 @@ export async function GET(){
         : 0;
 
 
-    const total_spent = user_groc_done.reduce((total,groc)=>{
+    const total_spent = user_groc_done.reduce((total : number,groc :Groceries)=>{
       return groc.price + total
     }, 0)
 

@@ -20,6 +20,7 @@ const Overview = () => {
 
   useEffect(()=>{
     async function fetch_info(){
+      try{
       setLoading(true)
       const data = (await axios.get("/api/getOverview")).data
       if(!data){
@@ -28,7 +29,15 @@ const Overview = () => {
 
       }
       setInfo(data)
-      setLoading(false)
+
+      }catch(error){
+        console.log(error)
+        setInfo(null)
+      }
+      finally{
+        setLoading(false)
+      }
+     
     }
     fetch_info()
     
@@ -40,7 +49,7 @@ const Overview = () => {
 ];
   const now = new Date()
   return (
-    <section className="w-full">
+    <section className="w-full pb-20 md:pb-0">
       {
         loading 
         ? 
@@ -116,7 +125,8 @@ const Overview = () => {
         )
         :
         (
-          <div className="p-6 rounded-xl bg-transparent">
+          info ?
+          <div className="p-6 rounded-xl bg-transparent ">
             <h2 className="text-lg font-semibold mb-4">Overview for this Month</h2>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -185,6 +195,10 @@ const Overview = () => {
               </div>
 
             </div>
+          </div>
+          :
+          <div className="hidden md:flex justify-center items-center md:pt-20">
+            <h3 className="text-2xl">No Data Available to Display</h3>
           </div>
           
         )

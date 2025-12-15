@@ -7,24 +7,27 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import LogOutButton from "./LogOutButton"
 import { useEffect, useState } from "react"
-import { getUserRole } from "@/app/(not_authenticated)/session"
+import { getUserRole } from "@/app/(not_authenticated)/action"
 
+interface typeofUser {
+  role:string,
+  in_house:boolean
+}
 const NavSlides = () => {
   const path = usePathname()
-  const [role,setRole] = useState<string>("")
+  const [user,setRole] = useState<typeofUser | null>(null)
 
   useEffect(()=>{
     async function fetch_role(){
       const user = await getUserRole()
       if(!user){
-        setRole("")
+        setRole(null)
         return
       }
-      setRole(user.role)
+      setRole(user)
     }
-    console.log(role)
     fetch_role()
-  },[role])
+  },[])
   const NAVLINKS = [
 
     {icon:BookDashed,label:"DashBoard",link:"/dashboard"},
@@ -45,8 +48,7 @@ const NavSlides = () => {
                   <Tooltip>
                     <TooltipTrigger>
                       <Link href={link}
-                      className={`rounded-lg hover:bg-secondary ${path===link ? "text-primary" : "text-primary/40"} ${role === "NONMEMBER" ?
-                        "pointer-events-none opacity-50 " :null}`}
+                      className={`rounded-lg hover:bg-secondary ${path===link ? "text-primary" : "text-primary/40"} ${!user?.in_house ? "pointer-events-none opacity-50" : ""}`}
                       >
                         <Icon className="w-5 h-5"/>
                       </Link>
@@ -54,10 +56,10 @@ const NavSlides = () => {
                    
                     <TooltipContent className="hidden md:flex">
                       {
-                        role !== "NONMEMBER" ? 
-                        <p className="text-xs md:mb-2 text-secondary">{label}</p>
+                        user && user.in_house ? 
+                        <p className="text-xs md:mb-2 dark:text-secondary">{label}</p>
                         :
-                        <p className="text-xs md:mb-2 text-secondary">Join a house to access this section</p>
+                        <p className="text-xs md:mb-2 dark:text-secondary">Join a house to access this section</p>
                       }
                     </TooltipContent>
               </Tooltip>

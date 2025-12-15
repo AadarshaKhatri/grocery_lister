@@ -1,5 +1,6 @@
-import { getUserHouseID, getUserId } from "@/app/(not_authenticated)/session"
+import { getUserHouseID, getUserId } from "@/app/(not_authenticated)/action"
 import prisma from "@/lib/prisma"
+import { Groceries } from "@/lib/types"
 import { NextResponse } from "next/server"
 
 
@@ -24,7 +25,7 @@ export async function GET(){
     const previousMonthStart = new Date(now.getFullYear(), now.getMonth()-1, 1)
     const previousMonthEnd = new Date(now.getFullYear(), now.getMonth(), 1)
 
-    const this_month_groc = await prisma.groceries.findMany({
+    const this_month_groc:Groceries[] = await prisma.groceries.findMany({
       where:{
         house_id:houseID,
         created_At:{
@@ -35,7 +36,7 @@ export async function GET(){
 
     })
 
-    const previous_month = await prisma.groceries.findMany({
+    const previous_month:Groceries[] = await prisma.groceries.findMany({
       where:{
         house_id:houseID,
         created_At:{
@@ -49,11 +50,11 @@ export async function GET(){
 
     
 
-    const total_spent_month = this_month_groc.reduce((total,groc)=>{
+    const total_spent_month = this_month_groc.reduce((total:number,groc:Groceries)=>{
       return groc.price + total
     },0)
 
-    const previous_spent_month = previous_month.reduce((total,groc)=>{
+    const previous_spent_month = previous_month.reduce((total:number,groc:Groceries)=>{
       return groc.price + total
     },0)
 
@@ -67,7 +68,7 @@ export async function GET(){
 
     const total_logged = this_month_groc.length
 
-    const not_splitted_groceries =  await prisma.groceries.findMany({
+    const not_splitted_groceries:Groceries[] =  await prisma.groceries.findMany({
       where:{
         house_id:houseID,
         status:"NOT_COMPLETED"
@@ -100,8 +101,7 @@ export async function GET(){
       comparison:percentChange
 
   })
-  }catch(error){
-    console.log(error)
+  }catch{
     return NextResponse.json({
       message:"Failed to get the data"
     },

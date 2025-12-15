@@ -76,9 +76,11 @@ const UserProfile = () => {
               {/* PROFILE PIC */}
                 {profile?.pfp ? (
                   <Image
+                  priority
                     width={100}
                     height={100}
                     src={profile.pfp}
+                    quality={100}
                     alt="Profile"
                     className="w-32 h-32 rounded-full object-cover"
                   />

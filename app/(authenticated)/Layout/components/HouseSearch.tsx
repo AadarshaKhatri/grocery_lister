@@ -1,6 +1,6 @@
 "use client"
 
-import { getUserRole } from "@/app/(not_authenticated)/session"
+import { getUserRole } from "@/app/(not_authenticated)/action"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { useEffect, useState } from "react"
 import CreateHome from "./CreateHome"
@@ -24,13 +24,7 @@ const HouseSearch = () => {
   },[role])
   return (
     <section className="w-full container mx-auto md:px-6 pb-30">
-      
-      {
-        role === "ADMIN" ? 
-        <div>{role}</div>
-        :
-        <div>You are not admin</div>
-      }
+
       <div className="w-full flex flex-col justify-center items-center gap-y-10">
 
         {/* Message display for the user who don't have a home */}
@@ -38,11 +32,11 @@ const HouseSearch = () => {
           <h1 className="text-5xl md:text-9xl">☹</h1>
           {
             role === "ADMIN" ?
-          <h2 className="w-full md:w-[600px] text-sm text-center text-primary/30 md:text-md mb-4 px-5">
+          <h2 className="w-full md:w-[600px] text-sm text-center dark:text-primary/30 md:text-md mb-4 px-5">
             Oops! looks like you are a admin. You can either <strong >join the house</strong> or <strong>create one</strong> to get started.
           </h2>
           :
-          <h2 className="w-full md:w-[600px] text-sm text-center text-primary/30 md:text-md mb-4 px-5">
+          <h2 className="w-full md:w-[600px] text-sm text-center dark:text-primary/30 md:text-md mb-4 px-5">
             Oops! looks like you are not a member of a house. You can either <strong >accept the invitation</strong> or <strong>join the house</strong> to get started.
           </h2>
 
@@ -57,7 +51,7 @@ const HouseSearch = () => {
             <Tabs defaultValue="join" className="w-full flex flex-col ">
               {/* Tabs header */}
               <TabsList className="bg-primary/0 gap-x-2 flex justify-end items-end">
-                <TabsTrigger value="join" className="">All Houses (99)</TabsTrigger>
+                <TabsTrigger value="join" className="">All Houses</TabsTrigger>
                 <TabsTrigger value="create" className="">Create House</TabsTrigger>
               </TabsList>
 
@@ -79,8 +73,8 @@ const HouseSearch = () => {
           <Tabs defaultValue="homes" className="w-full flex flex-col ">
             {/* Tabs header */}
             <TabsList className="bg-primary/0 gap-x-2 flex justify-end items-end">
-              <TabsTrigger value="homes" className="">All Homes (99+)</TabsTrigger>
-              <TabsTrigger value="invited" className="">Invited (0)</TabsTrigger>
+              <TabsTrigger value="homes" className="">All Homes</TabsTrigger>
+              <TabsTrigger value="invited" className="">Invited</TabsTrigger>
             </TabsList>
 
             {/* Invited tab content */}

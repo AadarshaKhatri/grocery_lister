@@ -1,6 +1,6 @@
 "use client"
 
-import { getUserRole } from "@/app/(not_authenticated)/session"
+import { getUserRole } from "@/app/(not_authenticated)/action"
 import {
   Table,
   TableBody,
@@ -110,7 +110,11 @@ const GroceryTable = () => {
                   <TableCell>{item.bought_by?.name}</TableCell>
                   <TableCell>{item.shop_name}</TableCell>
                   <TableCell className="hidden md:flex font-medium py-2">
-                    {item.created_At ? new Date(item.created_At).toLocaleDateString() : "Unknown"}
+                    {item.created_At ? new Date(item.created_At).toLocaleDateString("en-US",{
+                      day:"numeric",
+                      month:"short",
+                      year:"2-digit"
+                    }) : "Unknown"}
                   </TableCell>
                   <TableCell>${item.price}</TableCell>
                   {role == "ADMIN" && (
@@ -124,16 +128,17 @@ const GroceryTable = () => {
             </TableBody>
           </>
         ) : (
-          // Message outside table
-          <TableRow className="hover:bg-background">
-            <TableCell>
-            <section className="w-full flex justify-center items-center py-20">
-              <h2 className="text-3xl md:text-5xl font-medium text-center text-primary">
-                No Groceries are available!
-              </h2>
-            </section>
-          </TableCell>
-          </TableRow>
+          <TableBody>
+            <TableRow className="hover:bg-background">
+              <TableCell>
+              <section className="w-full flex justify-center items-center py-20">
+                <h2 className="text-3xl md:text-5xl font-medium text-center text-primary">
+                  No Groceries are available!
+                </h2>
+              </section>
+            </TableCell>
+            </TableRow>
+          </TableBody>
         )}
         </Table>
 

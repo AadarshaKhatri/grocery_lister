@@ -13,7 +13,7 @@ import {
 import { useActionState, useEffect, useState } from "react"
 import { InitalActionState } from "@/lib/types"
 import { toast } from "sonner"
-import {getUserRole } from "@/app/(not_authenticated)/session"
+import {getUserRole } from "@/app/(not_authenticated)/action"
 import { createReceipt } from "../../actions/splitter_action"
 
 

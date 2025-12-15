@@ -1,0 +1,26 @@
+# Makes the docker is running with node 25
+
+FROM node:20-alpine
+
+# Telling which is our working directory
+WORKDIR /app
+
+# Telling the docker image that this are our packages
+COPY package*.json ./
+
+ARG DATABASE_URL
+ENV DATABASE_URL=$DATABASE_URL
+
+# Installing the packages and creating the docker images
+RUN npm install
+
+# Copying everything else
+COPY . .
+
+RUN npx prisma generate
+
+RUN npm run build
+
+EXPOSE 3000
+
+CMD [ "npm","run","start"]

@@ -1,17 +1,20 @@
 "use server"
 
-import { getUserHouseID, getUserId } from "@/app/(not_authenticated)/session";
+
+
+import { getUserHouseID, getUserId } from "@/app/(not_authenticated)/action";
 import prisma from "@/lib/prisma";
 import { ActionState } from "@/lib/types";
 import { UpdateScheam } from "@/lib/zod-schemas/auth";
-import { DeleteObjectCommand, S3Client } from "@aws-sdk/client-s3";
-import { createPresignedPost } from "@aws-sdk/s3-presigned-post";
-import axios from "axios";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { nanoid } from "nanoid";
+import { supabase } from "@/lib/supbase";
 
 
+interface GroceryList {
+  id:string,
+  price:number,
+}
 export async function updateUserProfile(prevState:ActionState,formdata:FormData):Promise<ActionState>{
   console.log("FormData",formdata)
   try{
@@ -91,70 +94,74 @@ export async function updateUserProfile(prevState:ActionState,formdata:FormData)
 
 async function UploadImage(file: File) {
   try {
-    const client = new S3Client({
-      region: process.env.AWS_REGION!,
-      credentials: {
-        accessKeyId: process.env.AWS_ACCESS_KEY_ID!,
-        secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY!,
-      },
-    })
+    if (!file) {
+      return null       
+    }
+    const fileName = `${Date.now()}_${file.name}`;
 
-    const { url, fields } = await createPresignedPost(client, {
-      Bucket: process.env.AWS_BUCKET_NAME!,
-      Key: `Profile_Pictures/${nanoid()}.${file.name.split(".").pop()}`,
-        Conditions: [
-            ["starts-with", "$Content-Type", "image/"],
-          ],
-    })
+    // Upload to Supabase
+    const { data, error } = await supabase.storage
 
-    const form = new FormData()
-    Object.entries(fields).forEach(([field, value]) => form.append(field, value))
-    form.append("file", file)
+      .from("profile_pic") // Ensure this bucket exists in Supabase
+      .upload(`public/${fileName}`, file, {
+        cacheControl: "3600",
+        upsert: false,
+        contentType:file.type
+      });
 
-    await axios.post(url, form,{
-       headers: { "Content-Type": "multipart/form-data" },
-    })
+      if (error) {
+      return null
+    }
 
-    const fileUrl = `${url}${fields.key}`
-    console.log("🔹 File available at:", fileUrl)
-
-    return fileUrl
-  } catch (error) {
-    console.log(error)
-  }
+    // Get public URL
+    
+    const url = supabase.storage.from("profile_pic").getPublicUrl(data.path);
+    if (!url) {
+      return null
+    }
+    return url.data.publicUrl
+  } catch {
+    return null
+  
 }
 
+}
 
 async function DeleteImage(key:string) {
-  try {
-    const client = new S3Client({
-      region: process.env.AWS_REGION!,
-      credentials: {
-        accessKeyId: process.env.AWS_ACCESS_KEY_ID!,
-        secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY!,
-      },
-    })
+try {
+    // Ensure the image URL starts with the correct prefix and decode the URL
+    const decodedImageUrl = decodeURIComponent(key);
+    const imagePath = decodedImageUrl.split('/public/profile_pic/')[1];  // Extract the image path after /public/images/
 
-    const com = new DeleteObjectCommand({
-      Bucket: process.env.AWS_BUCKET_NAME!,
-      Key:key!,
-    })
 
-    await client.send(com)
+    // Log the image path to verify it's correct
+    if (!imagePath) {
+      return false
+    }
+
+    // Try to remove the image from the storage bucket
+    const { error } = await supabase.storage.from("profile_pic").remove([`${imagePath}`]);
+
+    // Check if there is an error during the remove operation
+    if (error) {
+      return false
+    }
 
     return true
-  } catch (error) {
-    console.log(error)
-    return false;
+  } catch {
+    return false
   }
 }
+
 
 
 
 export async function house_leave(prevState:ActionState,formdata:FormData):Promise<ActionState>{
+  console.log(formdata)
   try{
     const id = formdata.get('id') as string
     const house_id = await getUserHouseID()
+    console.log(house_id)
 
     if(!id || !house_id){
       return{
@@ -178,11 +185,24 @@ export async function house_leave(prevState:ActionState,formdata:FormData):Promi
       }
     }
 
-    await prisma.home_Member.deleteMany({
-      where:{
-        member_id:id
-      }
-    })
+    await prisma.$transaction([
+      prisma.home_Member.deleteMany({
+        where:{
+          member_id:id
+        }
+      }),
+
+      prisma.user_model.update({
+        where:{
+          id:found_user.id,
+        },
+        data:{
+          in_house:false,
+          role:"NONMEMBER"
+        }
+      })
+
+    ])
 
     const remainingMembers = await prisma.home_Member.findMany({
       where: { house_id: house_id },
@@ -191,13 +211,18 @@ export async function house_leave(prevState:ActionState,formdata:FormData):Promi
     const memberCount = remainingMembers.length;
 
 
-    const groceriesList = await prisma.groceries.findMany({
+    const groceriesList : GroceryList[]  = await prisma.groceries.findMany({
       where: {
         house_id: house_id
       },
+      select:{
+        id:true,
+        price:true,
+
+      }
     });
 
-    const groceryIds = groceriesList.map(g => g.id);
+    const groceryIds = groceriesList.map( (g) => g.id);
 
     await prisma.splits.deleteMany({
       where: {
@@ -216,15 +241,6 @@ export async function house_leave(prevState:ActionState,formdata:FormData):Promi
       });
     }
 
-
-
-    console.log("You hit leave home!")
-    return {
-      success:false,
-      error:null,
-      message:null
-    }
-
   }catch(error){
     console.log(error)
     return{
@@ -233,4 +249,6 @@ export async function house_leave(prevState:ActionState,formdata:FormData):Promi
       message:null
     }
   }
+  revalidatePath("/dashboard","page")
+  redirect("/dashboard")
 }
