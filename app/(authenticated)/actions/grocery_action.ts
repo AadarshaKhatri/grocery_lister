@@ -11,7 +11,6 @@ import { getUserId, getUserRole } from "@/app/(not_authenticated)/action"
 
 
 export async function createGrocery(prevState:ActionState,formdata:FormData): Promise<ActionState>{
-    console.log("Form Data:",formdata)  
     try{
     const month = ["January","February","March","April","May","June","July","August","September","October","November","December"];
     const shop = formdata.get("shop") as string
@@ -69,8 +68,7 @@ export async function createGrocery(prevState:ActionState,formdata:FormData): Pr
   groc.price
 )
 
-  }catch(error){
-    console.log(error)
+  }catch{
     return{
       error:"Failed to Create Groceries!",
       message:null,
@@ -83,7 +81,6 @@ export async function createGrocery(prevState:ActionState,formdata:FormData): Pr
 
 
 export async function updateGrocery(prevState:ActionState,formdata:FormData):Promise<ActionState>{
-  console.log("Form Data for Update Grocery:",formdata)
   try{
     const name = formdata.get("shop") as string
     const price = formdata.get("amount") as string
@@ -165,8 +162,7 @@ export async function updateGrocery(prevState:ActionState,formdata:FormData):Pro
       }
     }
 
-  }catch(error){
-    console.log(error)
+  }catch{
     return{
       message:null,
       success:false,
@@ -198,8 +194,7 @@ export async function deleteGrocery(id: string) {
 
     ])
     
-  } catch (error) {
-    console.log(error)
+  } catch {
     return {
       success: false,
       error: "Failed to delete the grocery!",
@@ -218,6 +213,20 @@ export async function deleteOldGrocery(){
   await prisma.groceries.deleteMany({
     where:{
       created_At:{
+        lt:onYearAgo
+      }
+    }
+  })
+}
+
+
+export async function deleteOldReceipt(){
+   const onYearAgo = new Date()
+  onYearAgo.setFullYear(onYearAgo.getFullYear() - 1)
+
+  await prisma.splits.deleteMany({
+    where:{
+      created_at:{
         lt:onYearAgo
       }
     }

@@ -93,8 +93,11 @@ export async function GET(){
       groc_done:total_groc_done
   })
     
-  }catch(error){
-    console.log(error)
-    return 
+  }catch{
+    return NextResponse.json({
+      message:"Failed to get the userID",
+    },{
+      status:404,
+    })
   }
 }

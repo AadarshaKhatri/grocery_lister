@@ -18,7 +18,6 @@ const PendingRequest = () => {
 
     async function fetch_request(){
        const requests = await (await axios.get("/api/getRequests")).data
-       console.log("Invitation Data",requests)
        if (requests.length === 0) {
         setRequests(null)
         return

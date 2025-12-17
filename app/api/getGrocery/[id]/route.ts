@@ -30,8 +30,7 @@ export async function GET(request:Request,
     }
     })
     return NextResponse.json(data)
-  }catch(error){
-    console.log(error)
+  }catch{
     return NextResponse.json({
       messsage:"Failed  to get the data!"
     },{

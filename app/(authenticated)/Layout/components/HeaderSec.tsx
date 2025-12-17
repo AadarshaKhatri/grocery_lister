@@ -35,10 +35,8 @@ const HeaderSec = () => {
   async function fetch_house_information() {
     setLoading(true)
     const res = await axios.get("/api/getHouseInformation")
-    console.log(res.data)
     if (!res.data) {
         setHouses(null)
-        console.log("I didn't set the data over here")
         return
       }
     setHouses(res.data) 

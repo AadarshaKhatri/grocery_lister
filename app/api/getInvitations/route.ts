@@ -28,8 +28,7 @@ export async function GET(){
       data:invitation,
       status:200,
     })
-  }catch(error){
-    console.log(error)
+  }catch{
     return NextResponse.json({
       message:"Failed to fetch invitations",
     },{

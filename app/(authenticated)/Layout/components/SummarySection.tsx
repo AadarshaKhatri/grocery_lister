@@ -17,7 +17,6 @@ const SummarySection = () => {
         setLoading(true)
         const response = await axios.get("/api/getLatestReceipt")
         const requests = response.data
-        console.log("Invitation Data", requests)
 
         if (!requests || requests.length === 0) {
           setReceipt(null)
@@ -75,7 +74,7 @@ const SummarySection = () => {
                     </div>
                     <div className="flex flex-col">
                       <p className="text-xs md:text-sm text-muted-foreground">Total Spent</p>
-                      <p className="font-bold text-xl">${receipt?.total_amount.toFixed(2)}</p>
+                      <p className="font-bold text-xl">${Math.round(receipt?.total_amount)}</p>
                     </div>
                   </div>
 
@@ -97,7 +96,7 @@ const SummarySection = () => {
                     </div>
                     <div className="flex flex-col">
                       <p className="text-xs md:text-sm text-muted-foreground">Split Each</p>
-                      <p className="font-bold text-xl">${receipt?.split_amount.toFixed(2)}</p>
+                      <p className="font-bold text-xl">${Math.round(receipt?.split_amount)}</p>
                     </div>
                   </div>
 
@@ -109,7 +108,7 @@ const SummarySection = () => {
                     <div className="flex flex-col">
                       <p className="text-xs md:text-sm text-muted-foreground">Top Spender</p>
                       <p className="font-bold text-xl">
-                        {topSpender ? `${topSpender.user.name} ($${topSpender.amount_spent.toFixed(2)})` : "-"}
+                        {topSpender ? `${topSpender.user.name} ($${Math.round(topSpender.amount_spent)})` : "-"}
                       </p>
                     </div>
                   </div>
@@ -137,8 +136,8 @@ const SummarySection = () => {
                         
                           {member.user?.name}
                         </td>
-                        <td className="p-3 font-medium">${member.amount_spent.toFixed(2)}</td>
-                        <td className="p-3 font-medium">${member.net_balance.toFixed(2)}</td>
+                        <td className="p-3 font-medium">${Math.round(member.amount_spent)}</td>
+                        <td className="p-3 font-medium">${Math.round(member.net_balance)}</td>
                         <td className={`p-3 font-semibold ${member.net_balance < 0 ? 'text-red-500' : 'text-green-500' }`}>{member.net_balance > 0 ? "Receives $" : "Owes $"}</td>
                       </tr>
                     ))}

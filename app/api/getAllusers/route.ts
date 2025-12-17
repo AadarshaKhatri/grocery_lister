@@ -39,8 +39,7 @@ export async function GET(){
         status:403
       })
     }
-  }catch(error){
-    console.log(error)
+  }catch{
     return NextResponse.json({
       message:"Failed to fetch the user data"
     },{

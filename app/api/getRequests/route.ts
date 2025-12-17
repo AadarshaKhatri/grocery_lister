@@ -26,8 +26,7 @@ export async function GET(){
       }
     })
     return NextResponse.json(data)
-  }catch(error){
-    console.log(error)
+  }catch{
     return NextResponse.json({
       messgae:"Failed to fetch the requests",
     },{

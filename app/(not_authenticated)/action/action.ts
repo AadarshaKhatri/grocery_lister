@@ -75,7 +75,6 @@ export async function LogoutUser(){
 }
 
 export const RegisterUser = async(prevstate:ActionState,formdata:FormData)  : Promise<ActionState>=>{
-  console.log("Form Data:",formdata) 
   try{
     let newUser;
     const admin = formdata.get("admin") as string
@@ -122,7 +121,6 @@ export const RegisterUser = async(prevstate:ActionState,formdata:FormData)  : Pr
     }
     
     const hashed_password = await hash_password(formdata.get("password") as string)
-    console.log(hashed_password)
     if(admin === null){
        newUser = await prisma.user_model.create({
           data:{
@@ -167,17 +165,4 @@ export const RegisterUser = async(prevstate:ActionState,formdata:FormData)  : Pr
   
 }
 
-// export async function UpdateUserProfile(prevstate:ActionState,formdata:FormData):Promsie<ActionState>{
-//   console.log("Form Data for Update:",formdata)
-//   try{
-    
-//   }catch(error){
-//     console.log(error)
-//     return {
-//       success:false,
-//       error:"Failed to Update the User Profile!",
-//       message:null
-//     }
-//   }
-// }
 

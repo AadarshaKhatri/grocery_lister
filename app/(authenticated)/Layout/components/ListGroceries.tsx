@@ -148,7 +148,7 @@ const ListGroceries = () => {
                   {filtered.length === 0 ? (
                     <TableBody>
                       <TableRow>
-                        <TableCell colSpan={5} className="text-center text-2xl md:text-6xl text-white py-10">
+                        <TableCell colSpan={5} className="text-center text-2xl md:text-6xl text-primary dark:text-white py-10">
                           No groceries were splitted for {activeMonth}.
                         </TableCell>
                       </TableRow>

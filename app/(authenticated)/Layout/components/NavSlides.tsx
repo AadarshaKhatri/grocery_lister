@@ -39,7 +39,7 @@ const NavSlides = () => {
     <section className="w-full">
       <div className="w-full flex flex-row justify-evenly">
 
-        <div className="w-3/4 flex flex-row justify-evenly md:justify-center md:gap-x-32">
+        <div className="w-full flex flex-row justify-evenly md:justify-center gap-x-16 md:gap-x-32">
           {
             NAVLINKS.map(({icon:Icon,label,link},index) => {
             
@@ -69,7 +69,7 @@ const NavSlides = () => {
           }
         </div>
         
-        <div className="w-1/4 flex md:hidden">
+        <div className="flex-1 flex pl-10 md:pl-0 md:hidden">
           <LogOutButton/>
         </div>
       </div>

@@ -19,8 +19,7 @@ export const  getUser = cache(async() =>{
       }}
     )
   return user
-  }catch(error){
-    console.log(error)
+  }catch{
     return null
   }
 })
@@ -72,8 +71,7 @@ export const getUserRole = cache(async()=>{
     })
     return user 
   }
-  catch(error){
-    console.log(error)
+  catch{
     return null
   }
 })
@@ -95,8 +93,7 @@ export const getUserHouseID = cache(async()=>{
       }
     })
     return house?.id
-  }catch(error){
-    console.log(error)
+  }catch{
     return null
   }
 })

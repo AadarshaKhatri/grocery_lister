@@ -11,7 +11,6 @@ const RequestCard = () => {
   useEffect(()=>{
     async function fetch_data(){
       const request = await (await axios.get("/api/getAllHouses")).data
-      console.log(request)
        if (!request || request.length === 0) {
         setRequest(null)
         return

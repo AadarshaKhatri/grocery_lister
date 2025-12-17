@@ -11,12 +11,8 @@ import { redirect } from "next/navigation";
 import { supabase } from "@/lib/supbase";
 
 
-interface GroceryList {
-  id:string,
-  price:number,
-}
+
 export async function updateUserProfile(prevState:ActionState,formdata:FormData):Promise<ActionState>{
-  console.log("FormData",formdata)
   try{
     const userId = await getUserId()
     const profile = formdata.get("profile") as File
@@ -99,8 +95,7 @@ export async function updateUserProfile(prevState:ActionState,formdata:FormData)
     }
       
     
-  }catch(error){
-    console.log(error)
+  }catch{
     return {
       success:false,
       error:"Failed to update the profile!",
@@ -176,11 +171,9 @@ try {
 
 
 export async function house_leave(prevState:ActionState,formdata:FormData):Promise<ActionState>{
-  console.log(formdata)
   try{
     const id = formdata.get('id') as string
     const house_id = await getUserHouseID()
-    console.log(house_id)
 
     if(!id || !house_id){
       return{
@@ -196,11 +189,43 @@ export async function house_leave(prevState:ActionState,formdata:FormData):Promi
       }
     })
 
+
+   
+
     if(!found_user){
       return{
         success:false,
         message:null,
         error:"User not found!"
+      }
+    }
+
+    const house_grocery = await prisma.groceries.findMany({
+      where:{
+        house_id:house_id,
+        status:"NOT_COMPLETED"
+      }
+    })
+
+    const isMember = await prisma.home_Member.findFirst({
+        where: {
+          member_id: found_user.id,
+          house_id: house_id,
+        },
+      })
+
+      if (!isMember) {
+        return {
+          success: false,
+          error: "User is not a member of this house",
+          message: null,
+        }
+      }
+    if (house_grocery.length !== 0){
+      return{
+        success:false,
+        error:"Split out the remaining groceries. You cannot leave the house at this moment!",
+        message:null
       }
     }
 
@@ -223,45 +248,7 @@ export async function house_leave(prevState:ActionState,formdata:FormData):Promi
 
     ])
 
-    const remainingMembers = await prisma.home_Member.findMany({
-      where: { house_id: house_id },
-    });
-
-    const memberCount = remainingMembers.length;
-
-
-    const groceriesList : GroceryList[]  = await prisma.groceries.findMany({
-      where: {
-        house_id: house_id
-      },
-      select:{
-        id:true,
-        price:true,
-
-      }
-    });
-
-    const groceryIds = groceriesList.map( (g) => g.id);
-
-    await prisma.splits.deleteMany({
-      where: {
-        user_id: id,
-        groc_id: { in: groceryIds }
-      }
-    });
-
-    // 6. For each grocery, recalculate new splits
-    for (const grocery of groceriesList) {
-      const newShareAmount = grocery.price / memberCount;
-
-      await prisma.splits.updateMany({
-        where: { groc_id: grocery.id },
-        data: { share_amount: newShareAmount }
-      });
-    }
-
-  }catch(error){
-    console.log(error)
+  }catch{
     return{
       success:false,
       error:"Failed to leave the house",

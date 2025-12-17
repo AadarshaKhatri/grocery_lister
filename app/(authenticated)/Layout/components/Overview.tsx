@@ -30,8 +30,7 @@ const Overview = () => {
       }
       setInfo(data)
 
-      }catch(error){
-        console.log(error)
+      }catch{
         setInfo(null)
       }
       finally{

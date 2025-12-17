@@ -15,7 +15,6 @@ const ListReceitps = () => {
       try{
         setLoading(true)
        const requests = await (await axios.get("/api/getAllReceipts")).data
-       console.log("Invitation Data",requests)
        if (requests.length === 0) {
         setReceipt(null)
         return

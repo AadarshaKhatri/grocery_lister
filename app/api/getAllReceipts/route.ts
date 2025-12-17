@@ -37,8 +37,7 @@ export async function GET(){
       }
     })
     return NextResponse.json(receipt)
-  }catch(error){
-    console.log(error)
+  }catch{
     return NextResponse.json({
       message:"Internal Server Error"
     },{

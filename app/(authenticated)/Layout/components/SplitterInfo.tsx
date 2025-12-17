@@ -13,7 +13,6 @@ const SplitterInfo = () => {
     async function fetch_members(){
       setLoading(true)
       const request = await (await axios.get("/api/getHouseMembers")).data
-      console.log("These are the house members request",request)
       if (!request || request.length === 0) {
         setMembers(null)
         return

@@ -79,7 +79,6 @@ export async function createSplitGroceries(
   bought_by: string,
   price: number
 ) {
-  console.log("Create Split Groceries Hit!");
   try {
     const house_id = await getUserHouseID();
 
@@ -123,8 +122,7 @@ export async function createSplitGroceries(
       error: null,
       message: "Splits created successfully.",
     };
-  } catch (error) {
-    console.log(error);
+  } catch{
     return {
       success: false,
       error: "Failed to create splits.",
@@ -134,11 +132,8 @@ export async function createSplitGroceries(
 }
 
 export async function createReceipt(
-  prevState: ActionState,
-  formdata: FormData
 ): Promise<ActionState> {
 
-  console.log("Form Data", formdata);
   try {
     // Getting the house_id
     const house_id = await getUserHouseID();
@@ -289,8 +284,7 @@ export async function createReceipt(
   }
   await runTranscation()
 
-  } catch (error) {
-    console.log(error);
+  } catch  {
     return {
       message: null,
       success: false,

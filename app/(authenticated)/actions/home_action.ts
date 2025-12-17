@@ -12,8 +12,6 @@ import { redirect } from "next/navigation"
 
 
 export async function createHome(prevState:ActionState,formdata:FormData):Promise<ActionState>{
-  console.log("Create Home Hit Sucessfully!")
-  console.log("Form Data",formdata)
   try{
     const house_name = formdata.get("name") as string
     const userID = await getUserId()
@@ -145,8 +143,7 @@ export async function createHome(prevState:ActionState,formdata:FormData):Promis
         message:null
       }
     }
-  }catch(error){
-    console.log(error)
+  }catch{
     return{
       success:false,
       error:"Failed to create Home!",
@@ -158,32 +155,10 @@ export async function createHome(prevState:ActionState,formdata:FormData):Promis
   redirect("/dashboard")
 }
 
-export async function deleteHome(prevState:ActionState,formdata:FormData){
-  console.log("Delete Home Hit Sucessfully!")
-  const homeID = formdata.get("home_id") as string
-  console.log(homeID)
-  try{
-    //Logic For Home Deletion 
-  }
-  catch(error){
-    console.log(error)
-  }
-}
 
-export async function updateHome(prevState:ActionState,formdata:FormData){
-  console.log("Update Home Hit Sucessfully!")
-  const homeID = formdata.get("home_id") as string
-  console.log(homeID)
-  try{
-    //Logic For Home Update 
-  }
-  catch(error){
-    console.log(error)
-  }
-}
+
 
 export async function acceptPendingInvitation(prevState:ActionState,formdata:FormData) : Promise<ActionState>{
-  console.log("FormData: ",formdata)
   try{
     const userRole = await getUserRole()
     const reciver_id = formdata.get('reciver_id') as string
@@ -247,8 +222,7 @@ export async function acceptPendingInvitation(prevState:ActionState,formdata:For
       }),
     ])
 
-  }catch(error){
-      console.log(error)
+  }catch{
       return{
         success:false,
         message:null,
@@ -262,7 +236,6 @@ export async function acceptPendingInvitation(prevState:ActionState,formdata:For
 }
 
 export async function acceptInvitation(prevState:ActionState,formdata:FormData) : Promise<ActionState>{
-  console.log("FormData: ",formdata)
   try{
     const user_id = formdata.get('user_id') as string
     const invitation_id = formdata.get("id") as string
@@ -307,8 +280,7 @@ export async function acceptInvitation(prevState:ActionState,formdata:FormData) 
       }
     }),
   ])
-  }catch(error){
-      console.log(error)
+  }catch{
       return{
         success:false,
         message:null,
@@ -321,7 +293,6 @@ export async function acceptInvitation(prevState:ActionState,formdata:FormData) 
 }
 
 export async function sendRequest(prevState:ActionState,formdata:FormData):Promise<ActionState>{
-  console.log("Form Data", formdata)
   try{
     const house_name = formdata.get("house_name") as string
     const house_id = formdata.get("house_id") as string
@@ -374,8 +345,7 @@ export async function sendRequest(prevState:ActionState,formdata:FormData):Promi
       message:`Request has been sent to ${house_name}`,
       error:null,
     }
-  }catch(error){
-    console.log(error)
+  }catch{
     return{
       success:false,
       message:null,
@@ -388,7 +358,6 @@ export async function sendRequest(prevState:ActionState,formdata:FormData):Promi
 
 
 export async function rejectRequest(prevState:ActionState,formdata:FormData):Promise<ActionState>{
-  console.log("Form Data : ", formdata)
   try{
     const id = formdata.get("id") as string 
 
@@ -407,8 +376,8 @@ export async function rejectRequest(prevState:ActionState,formdata:FormData):Pro
       }
     })
     
-  }catch(error){
-    console.log(error)
+  }catch{
+    
     return{
       success:false,
       error:"Failed to Reject the request!",
